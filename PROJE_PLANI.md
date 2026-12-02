@@ -90,7 +90,7 @@ BilsemKasifi/
 - [x] **Matris (2×3 ve 3×3)** ve **İki Değişkenli Örüntü** üreticilerinin 3 zorlukla yazılması
 - [x] **3B İzometrik Küp Sayma** (yerçekimine uygun, sütun etiketli çözüm SVG'li) ve **Küp Açınımı** üreticilerinin yazılması
 - [x] **Gölge Bulma**, **Ayna Yansıması** ve **Parça-Bütün** üreticilerinin yazılması
-- [ ] **Kısa Süreli Hafıza**, **Şifreleme** ve **Görsel/Kavramsal Benzeşim** üreticilerinin yazılması
+- [x] **Kısa Süreli Hafıza**, **Şifreleme** ve **Görsel/Kavramsal Benzeşim** üreticilerinin yazılması
 - [ ] Tüm kategoriler için otomatik **Adım Adım Türkçe Çözüm** + sesli okuma metinlerinin doğrulanması
 
 ### ⏳ Faz 3: Galaksi Haritası (Hazırlık Oyunları) & "Çözümleri Anlat" Ekranı
