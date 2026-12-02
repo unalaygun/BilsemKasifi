@@ -30,6 +30,9 @@ describe('GamePlayPage Oyun İçi Görev Akışı', () => {
     expect(onComplete).toHaveBeenCalledTimes(1);
     expect(screen.getByRole('heading', { name: /Tebrikler, Harika Uçuştu!/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Yeni Sorularla Tekrar Oyna/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Çözümleri İncele & Dinle/i }));
+    expect(screen.getByRole('heading', { name: /Çözüm İncelemesi/i })).toBeInTheDocument();
   });
 
   it('soru cevaplandıktan sonra Üsse Dön için 2 adımlı onay ister', () => {

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Flame, Star, Coins, RotateCcw } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Flame, Star, Coins, RotateCcw, BookOpen } from 'lucide-react';
 import {
   type DifficultyLevel,
   type QuestionCategory,
@@ -7,6 +7,7 @@ import {
 import { CATEGORY_META, type Question } from '../types/question';
 import { type AudioSettings } from '../components/theme/AudioControls';
 import { QuestionCard } from '../components/question/QuestionCard';
+import { SolutionReviewPanel } from '../components/question/SolutionReviewPanel';
 import { CaptainPiko } from '../components/theme/CaptainPiko';
 import { buildNarrationScript, generateUniqueSet } from '../engine';
 import { calculateMissionStars, DIFFICULTY_META } from '../gamification/progression';
@@ -61,6 +62,7 @@ export function GamePlayPage({
   const [coinsEarned, setCoinsEarned] = useState(0);
   const [records, setRecords] = useState<MissionAnswerRecord[]>([]);
   const [isFinished, setIsFinished] = useState(false);
+  const [isReviewing, setIsReviewing] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
 
   const meta = CATEGORY_META[category];
@@ -127,9 +129,21 @@ export function GamePlayPage({
     setCoinsEarned(0);
     setRecords([]);
     setIsFinished(false);
+    setIsReviewing(false);
   };
 
   if (isFinished) {
+    if (isReviewing) {
+      return (
+        <SolutionReviewPanel
+          records={records}
+          audioSettings={audioSettings}
+          title={`${meta.planetName} — Çözüm İncelemesi`}
+          onBack={() => setIsReviewing(false)}
+        />
+      );
+    }
+
     const correctCount = records.filter((r) => r.isCorrect).length;
     const starsEarned = calculateMissionStars(correctCount, questions.length);
 
@@ -180,7 +194,15 @@ export function GamePlayPage({
             }
           />
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2 flex-wrap">
+            <button
+              type="button"
+              onClick={() => setIsReviewing(true)}
+              className="touch-target btn-3d w-full sm:w-auto px-6 py-3 rounded-2xl bg-[#00B8D9] hover:bg-[#00A3C0] text-[#0B1026] font-black text-base inline-flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <BookOpen className="w-5 h-5" />
+              Çözümleri İncele &amp; Dinle
+            </button>
             <button
               type="button"
               onClick={handleReplay}
