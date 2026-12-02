@@ -52,7 +52,7 @@ export function generateCubeNetQuestion(difficulty: DifficultyLevel): Question {
   if (colorOnly) {
     const rookieColors = [
       ...SVG_PALETTE,
-      { id: 'slate', name: 'Lacivert', hex: '#1E293B', dark: '#0F172A', light: '#CBD5E1' },
+      { id: 'orange', name: 'Turuncu', hex: '#F97316', dark: '#9A3412', light: '#FED7AA' },
     ];
     const picked6 = shuffle(rookieColors).slice(0, 6);
     faces.forEach((f, i) => {

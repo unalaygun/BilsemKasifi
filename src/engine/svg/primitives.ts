@@ -10,10 +10,10 @@ export interface PaletteColor {
 
 export const SVG_PALETTE: readonly PaletteColor[] = [
   { id: 'blue', name: 'Mavi', hex: '#2563EB', dark: '#1E3A8A', light: '#BFDBFE' },
-  { id: 'gold', name: 'Sarı', hex: '#F59E0B', dark: '#92400E', light: '#FDE68A' },
-  { id: 'violet', name: 'Mor', hex: '#7C3AED', dark: '#4C1D95', light: '#DDD6FE' },
+  { id: 'yellow', name: 'Sarı', hex: '#FACC15', dark: '#A16207', light: '#FEF08A' },
+  { id: 'violet', name: 'Mor', hex: '#8B5CF6', dark: '#5B21B6', light: '#DDD6FE' },
   { id: 'green', name: 'Yeşil', hex: '#10B981', dark: '#065F46', light: '#A7F3D0' },
-  { id: 'coral', name: 'Mercan', hex: '#F43F5E', dark: '#9F1239', light: '#FECDD3' },
+  { id: 'red', name: 'Kırmızı', hex: '#EF4444', dark: '#991B1B', light: '#FECACA' },
 ];
 
 export type ShapeKind =
