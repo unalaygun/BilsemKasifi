@@ -72,7 +72,7 @@ export function QuestionCard({
   return (
     <section
       aria-label="Aktif Soru Kartı"
-      className="rounded-3xl bg-[#FAFBFD] text-[#1A2238] border-2 border-[#D8E2F3] p-4 sm:p-6 md:p-7 space-y-5 shadow-xl"
+      className="relative isolate rounded-3xl bg-[#FAFBFD] text-[#1A2238] border-2 border-[#D8E2F3] p-3.5 sm:p-6 md:p-7 space-y-3.5 sm:space-y-5 shadow-xl"
     >
       {/* Question Header */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -164,7 +164,7 @@ export function QuestionCard({
       />
 
       {/* 4 Touch-First Option Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
         {question.options.map((opt, idx) => {
           const isSelected = selectedIndex === idx;
           const lockedByMemory = isMemory && !memoryHidden;
@@ -191,15 +191,15 @@ export function QuestionCard({
               onClick={() => onSelectOption(idx)}
               aria-label={`${OPTION_LETTERS[idx]} şıkkı`}
               aria-pressed={isSelected}
-              className={`btn-3d min-h-[104px] sm:min-h-[116px] rounded-2xl border-2 p-2.5 flex flex-col items-center justify-between gap-1.5 transition select-none ${cardStyle} ${
+              className={`btn-3d min-h-[84px] sm:min-h-[116px] rounded-2xl border-2 p-2 sm:p-2.5 flex flex-col items-center justify-between gap-1 sm:gap-1.5 transition select-none ${cardStyle} ${
                 lockedByMemory ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
               }`}
             >
-              <span className="self-start px-2 py-0.5 rounded-lg text-sm font-black bg-[#F1F5F9] text-[#1A2238]">
+              <span className="self-start px-2 py-0.5 rounded-lg text-xs sm:text-sm font-black bg-[#F1F5F9] text-[#1A2238]">
                 {OPTION_LETTERS[idx]}
               </span>
               <div
-                className="w-16 h-16 sm:w-20 sm:h-20"
+                className="w-14 h-14 sm:w-20 sm:h-20"
                 dangerouslySetInnerHTML={{ __html: opt.svg }}
               />
             </button>
