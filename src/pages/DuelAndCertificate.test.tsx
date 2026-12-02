@@ -19,6 +19,8 @@ describe('DuelPage ve CertificateModal', () => {
 
     for (let i = 0; i < 5; i += 1) {
       expect(screen.getByText(`${i + 1}/5`)).toBeInTheDocument();
+      const hideBtn = screen.queryByRole('button', { name: /Hazırım, Gizle/i });
+      if (hideBtn) fireEvent.click(hideBtn);
       fireEvent.click(screen.getByRole('button', { name: /A şıkkı/i }));
       fireEvent.click(
         screen.getByRole('button', {

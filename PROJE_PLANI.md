@@ -118,3 +118,9 @@ BilsemKasifi/
 - [x] **Meteor Yağmuru (60 Sn Hız & Dikkat Arenası):** Görsel tarama hızı ve odaklanma mini oyunu
 - [x] **1v1 Dostça Uzay Düellosu:** Sanal kaşife karşı 5 soruluk heyecanlı düello modu
 - [x] **İsimli Başarı Sertifikası:** Kaşifin adı, avatarı ve rozetleriyle yazdırılabilir/indirilebilir belge
+
+### 🔄 Faz 7: BİLSEM 2. Aşama (Bireysel Değerlendirme) Modülleri
+- [x] **İleri ve Geri Sayı Dizisi (İşleyen Bellek):** Sesli/görsel sayı dizisini aynen veya tersten girme oyunu
+- [ ] **Küplerle Desen Kurma (Blok Tasarımı):** 2×2 ve 3×3 hedef deseni dokunarak 90° döndürülen bloklarla inşa etme
+- [ ] **Olay Sıralama (Mantıksal Zaman Akışı):** Karışık sahne kartlarını mantıklı sıraya dizme ve sesli anlatım
+- [ ] **Sözel Muhakeme & 2. Aşama Üssü Entegrasyonu:** Kavram benzerliği/yargılama kartları ve ana haritaya bağlama
