@@ -1,4 +1,4 @@
-import { Lock, Play, Star, Flame, CalendarCheck } from 'lucide-react';
+import { Lock, Play, Star, Flame, CalendarCheck, Brain } from 'lucide-react';
 import {
   ALL_CATEGORIES,
   type CategoryProgress,
@@ -24,6 +24,7 @@ interface GalaxyMapPageProps {
   dailyTasksDate?: string | null;
   dailyTasksCompleted?: number;
   onStartMission: (category: QuestionCategory, difficulty: DifficultyLevel) => void;
+  onStartSmartTraining?: () => void;
 }
 
 function PlanetBadge({ color, index }: { color: string; index: number }) {
@@ -59,6 +60,7 @@ export function GalaxyMapPage({
   dailyTasksDate = null,
   dailyTasksCompleted = 0,
   onStartMission,
+  onStartSmartTraining,
 }: GalaxyMapPageProps) {
   const totalStars = getGalaxyTotalStars(progress);
   const maxStars = ALL_CATEGORIES.length * 9;
@@ -159,6 +161,33 @@ export function GalaxyMapPage({
           })}
         </div>
       </section>
+
+      {/* Smart Weak-Planet Training */}
+      {onStartSmartTraining && (
+        <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#00B8D9]/60 p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#00B8D9]/20 border border-[#00B8D9] text-[#67E8F9] flex items-center justify-center shrink-0">
+              <Brain className="w-6 h-6" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-black text-[#F4F7FF]">
+                Kaptan Piko’nun Özel Antrenmanı
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-[#C7D2FE]">
+                En çok gelişim gerektiren gezegenlerden senin için 5 karma soru seçer.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onStartSmartTraining}
+            className="touch-target btn-3d px-5 py-2.5 rounded-2xl bg-[#00B8D9] text-[#0B1026] font-black text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer shrink-0"
+          >
+            <Play className="w-4 h-4 fill-current" />
+            Özel Antrenmana Başla
+          </button>
+        </section>
+      )}
 
       {/* 10 Planets Grid */}
       <section aria-label="Gezegen Listesi" className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">

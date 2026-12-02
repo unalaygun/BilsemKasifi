@@ -11,6 +11,8 @@ import { ExamSimulatorPage } from './pages/ExamSimulatorPage';
 import { ParentReportPage } from './pages/ParentReportPage';
 import { ChestOpenModal } from './components/modals/ChestOpenModal';
 import { applyDailyActivity } from './gamification/dailyTasks';
+import { generateSmartTrainingSet } from './gamification/smartPractice';
+import { type Question } from './types/question';
 import { evaluateNewBadges } from './gamification/badges';
 import { rollChestReward, type ChestReward } from './gamification/chests';
 import { type ShopItem } from './gamification/items';
@@ -35,6 +37,8 @@ export function App() {
   const [selectedMission, setSelectedMission] = useState<{
     category: QuestionCategory;
     difficulty: DifficultyLevel;
+    customQuestions?: Question[];
+    customTitle?: string;
   } | null>(null);
   const [openedChestReward, setOpenedChestReward] = useState<ChestReward | null>(null);
 
@@ -252,6 +256,8 @@ export function App() {
             category={selectedMission.category}
             difficulty={selectedMission.difficulty}
             audioSettings={snapshot.preferences}
+            customQuestions={selectedMission.customQuestions}
+            customTitle={selectedMission.customTitle}
             onComplete={handleMissionComplete}
             onExit={() => setSelectedMission(null)}
           />
@@ -265,6 +271,16 @@ export function App() {
             onStartMission={(category, difficulty) => {
               playSfx('click', snapshot.preferences.sfxEnabled);
               setSelectedMission({ category, difficulty });
+            }}
+            onStartSmartTraining={() => {
+              playSfx('click', snapshot.preferences.sfxEnabled);
+              const smartQs = generateSmartTrainingSet(activeProfile.progress, 5);
+              setSelectedMission({
+                category: smartQs[0]?.category ?? 'matrix',
+                difficulty: 'explorer',
+                customQuestions: smartQs,
+                customTitle: 'Özel Antrenman (Zayıf Alanlar)',
+              });
             }}
           />
         )

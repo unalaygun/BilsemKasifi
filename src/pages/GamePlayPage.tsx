@@ -33,6 +33,8 @@ interface GamePlayPageProps {
   difficulty: DifficultyLevel;
   audioSettings: AudioSettings;
   questionCount?: number;
+  customQuestions?: Question[];
+  customTitle?: string;
   onComplete: (result: MissionResult) => void;
   onExit: () => void;
 }
@@ -42,14 +44,19 @@ export function GamePlayPage({
   difficulty,
   audioSettings,
   questionCount = 5,
+  customQuestions,
+  customTitle,
   onComplete,
   onExit,
 }: GamePlayPageProps) {
   const [runSeed, setRunSeed] = useState(0);
   const questions = useMemo(
-    () => generateUniqueSet(category, difficulty, questionCount),
+    () =>
+      customQuestions && customQuestions.length > 0
+        ? customQuestions
+        : generateUniqueSet(category, difficulty, questionCount),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [category, difficulty, questionCount, runSeed]
+    [category, difficulty, questionCount, customQuestions, runSeed]
   );
 
   const [currentIdx, setCurrentIdx] = useState(0);
@@ -273,7 +280,7 @@ export function GamePlayPage({
           )}
 
           <span className="hidden sm:inline text-sm font-extrabold text-[#67E8F9]">
-            {meta.planetName} • {diffMeta.label}
+            {customTitle ?? `${meta.planetName} • ${diffMeta.label}`}
           </span>
         </div>
 
