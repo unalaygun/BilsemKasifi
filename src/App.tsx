@@ -1,7 +1,5 @@
 import { useState } from 'react';
-import { Rocket, ShieldCheck } from 'lucide-react';
 import { AppShell } from './components/layout/AppShell';
-import { CaptainPiko } from './components/theme/CaptainPiko';
 import { SpaceBackdrop } from './components/theme/SpaceBackdrop';
 import { type AudioSettings } from './components/theme/AudioControls';
 import { ProfileSelectPage } from './pages/ProfileSelectPage';
@@ -9,6 +7,8 @@ import { GalaxyMapPage } from './pages/GalaxyMapPage';
 import { GamePlayPage, type MissionResult } from './pages/GamePlayPage';
 import { WorkshopPage } from './pages/WorkshopPage';
 import { LeagueBadgesPage } from './pages/LeagueBadgesPage';
+import { ExamSimulatorPage } from './pages/ExamSimulatorPage';
+import { ParentReportPage } from './pages/ParentReportPage';
 import { ChestOpenModal } from './components/modals/ChestOpenModal';
 import { applyDailyActivity } from './gamification/dailyTasks';
 import { evaluateNewBadges } from './gamification/badges';
@@ -16,11 +16,12 @@ import { rollChestReward, type ChestReward } from './gamification/chests';
 import { type ShopItem } from './gamification/items';
 import { storageService } from './services/storage/storageService';
 import { playSfx } from './services/audio/audioService';
-import { type AppTab, NAV_ITEMS } from './types/navigation';
+import { type AppTab } from './types/navigation';
 import {
   type AvatarBaseId,
   type ChestTier,
   type DifficultyLevel,
+  type ExamRecord,
   type QuestionCategory,
   type StorageSnapshot,
 } from './types/profile';
@@ -189,6 +190,21 @@ export function App() {
     refreshSnapshot();
   };
 
+  const handleSaveExamRecord = (record: ExamRecord) => {
+    if (!activeProfile) return;
+    storageService.updateProfile(activeProfile.id, (prev) => {
+      const nextProfile = {
+        ...prev,
+        stars: prev.stars + record.correctCount * 8,
+        coins: prev.coins + record.correctCount * 3,
+        examHistory: [record, ...prev.examHistory].slice(0, 20),
+      };
+      const newBadges = evaluateNewBadges(nextProfile);
+      return { ...nextProfile, badges: [...nextProfile.badges, ...newBadges] };
+    });
+    refreshSnapshot();
+  };
+
   if (isPickingProfile || !activeProfile) {
     return (
       <div className="relative space-starfield min-h-dvh w-full p-4 sm:p-6 md:p-8">
@@ -206,8 +222,6 @@ export function App() {
       </div>
     );
   }
-
-  const currentNav = NAV_ITEMS.find((item) => item.id === activeTab) ?? NAV_ITEMS[0];
 
   return (
     <AppShell
@@ -263,37 +277,25 @@ export function App() {
         />
       ) : activeTab === 'league' ? (
         <LeagueBadgesPage profile={activeProfile} />
+      ) : activeTab === 'exam' ? (
+        <ExamSimulatorPage
+          explorerName={activeProfile.name}
+          audioSettings={snapshot.preferences}
+          onSaveExamRecord={handleSaveExamRecord}
+          onPracticeCategory={(cat) => {
+            setActiveTab('galaxy');
+            setSelectedMission({ category: cat, difficulty: 'rookie' });
+          }}
+        />
       ) : (
-        <div className="space-y-6">
-          <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#283566] p-5 sm:p-7 space-y-4 shadow-xl">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-extrabold bg-[#00B8D9]/20 text-[#67E8F9] border border-[#00B8D9]/40">
-              {currentNav.label}
-            </span>
-            <h1 className="text-2xl sm:text-3xl font-black text-[#F4F7FF]">
-              {currentNav.label}
-            </h1>
-            <p className="text-base sm:text-lg text-[#C7D2FE]">{currentNav.description}</p>
-            <CaptainPiko
-              mood="thinking"
-              message="Bu bölüm sıradaki fazlarda aktif olacak!"
-            />
-          </section>
-
-          <section className="rounded-3xl bg-[#FAFBFD] text-[#1A2238] border-2 border-[#D8E2F3] p-5 sm:p-7 space-y-4 shadow-lg">
-            <div className="flex items-center gap-2 text-sm font-extrabold text-[#00B8D9]">
-              <ShieldCheck className="w-5 h-5" />
-              <span>Galaksi Haritasına Dön</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => handleTabChange('galaxy')}
-              className="touch-target btn-3d inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFB800] hover:bg-[#F59E0B] text-[#1A2238] text-lg font-extrabold cursor-pointer"
-            >
-              <Rocket className="w-5 h-5" />
-              Gezegenlere Git
-            </button>
-          </section>
-        </div>
+        <ParentReportPage
+          profile={activeProfile}
+          audioSettings={snapshot.preferences}
+          onPracticeCategory={(cat) => {
+            setActiveTab('galaxy');
+            setSelectedMission({ category: cat, difficulty: 'rookie' });
+          }}
+        />
       )}
       {openedChestReward && (
         <ChestOpenModal

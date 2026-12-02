@@ -105,9 +105,9 @@ BilsemKasifi/
 - [x] **Rozet Dolabı:** 15+ başarı rozeti ve anlık rozet kazanım bildirimi
 - [x] **Haftalık Uzay Ligi:** Öğrenci puanına göre dinamik ölçeklenen sanal kaşif sıralaması (Bronz/Gümüş/Altın/Süpernova)
 
-### ⏳ Faz 5: Gerçek BİLSEM Sınav Simülatörü, Veli Raporu, PWA & Final
-- [ ] **Resmi Sınav Simülatörü:** Başta 2 soruluk sesli *"Örnekleri İzleyelim / Alıştırma"* turu, soru bazlı süre sayacı, *"Yanlış doğruyu götürmez"* kuralı
-- [ ] Sınav sonu **10 Kategorili Bilişsel Gelişim Karnesi** + tek tıkla **"Yanlışlarımı Sesli Anlat"** modu
-- [ ] Matematik kilidi korumalı **Veli/Öğretmen Özeti** ve **Akıllı Tahta Hızlı Pratik Modu**
-- [ ] Çevrimdışı PWA Service Worker kurulumu, mobil/tablet/masaüstü doğrulaması ve `npm run build` kontrolü
-- [ ] Git için `.gitignore` ve kapsamlı `README.md` dokümantasyonunun hazırlanması
+### ✅ Faz 5: Gerçek BİLSEM Sınav Simülatörü, Veli Raporu, PWA & Final
+- [x] **Resmi Sınav Simülatörü:** Başta 2 soruluk sesli *"Örnekleri İzleyelim / Alıştırma"* turu, soru bazlı süre sayacı, *"Yanlış doğruyu götürmez"* kuralı
+- [x] Sınav sonu **10 Kategorili Bilişsel Gelişim Karnesi** + tek tıkla **"Yanlışlarımı Sesli Anlat"** modu
+- [x] Matematik kilidi korumalı **Veli/Öğretmen Özeti** ve **Akıllı Tahta Hızlı Pratik Modu**
+- [x] Çevrimdışı PWA Service Worker kurulumu, mobil/tablet/masaüstü doğrulaması ve `npm run build` kontrolü
+- [x] Git için `.gitignore` ve kapsamlı `README.md` dokümantasyonunun hazırlanması
