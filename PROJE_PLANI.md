@@ -85,13 +85,13 @@ BilsemKasifi/
 - [x] Soyutlanmış `storageService` ile çoklu yerel profil (oluşturma, seçme, silme) sisteminin kurulması
 - [x] Başlangıç astronot avatar seçimi, Türkçe TTS (`tr-TR`) ve kapatılabilir Web Audio efekt servisinin yazılması
 
-### 🔄 Faz 2: Prosedürel SVG Soru Üretim Motoru (10 Kategori × 3 Zorluk)
+### ✅ Faz 2: Prosedürel SVG Soru Üretim Motoru (10 Kategori × 3 Zorluk)
 - [x] Ortak soru/çözüm tip tanımları ve vektör şekil çizim kütüphanesinin (`engine/svg`) yazılması
 - [x] **Matris (2×3 ve 3×3)** ve **İki Değişkenli Örüntü** üreticilerinin 3 zorlukla yazılması
 - [x] **3B İzometrik Küp Sayma** (yerçekimine uygun, sütun etiketli çözüm SVG'li) ve **Küp Açınımı** üreticilerinin yazılması
 - [x] **Gölge Bulma**, **Ayna Yansıması** ve **Parça-Bütün** üreticilerinin yazılması
 - [x] **Kısa Süreli Hafıza**, **Şifreleme** ve **Görsel/Kavramsal Benzeşim** üreticilerinin yazılması
-- [ ] Tüm kategoriler için otomatik **Adım Adım Türkçe Çözüm** + sesli okuma metinlerinin doğrulanması
+- [x] Tüm kategoriler için otomatik **Adım Adım Türkçe Çözüm** + sesli okuma metinlerinin doğrulanması
 
 ### ⏳ Faz 3: Galaksi Haritası (Hazırlık Oyunları) & "Çözümleri Anlat" Ekranı
 - [ ] 10 gezegenden oluşan etkileşimli **Galaksi Haritası** ve zorluk kilit/yıldız sisteminin kurulması
