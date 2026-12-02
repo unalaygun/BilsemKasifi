@@ -223,6 +223,7 @@ export function ParentReportPage({
         </div>
 
         <QuestionCard
+          key={boardQuestion.id}
           question={boardQuestion}
           selectedIndex={boardSelected}
           hasSubmitted={boardSubmitted}
