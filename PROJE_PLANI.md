@@ -88,7 +88,7 @@ BilsemKasifi/
 ### 🔄 Faz 2: Prosedürel SVG Soru Üretim Motoru (10 Kategori × 3 Zorluk)
 - [x] Ortak soru/çözüm tip tanımları ve vektör şekil çizim kütüphanesinin (`engine/svg`) yazılması
 - [x] **Matris (2×3 ve 3×3)** ve **İki Değişkenli Örüntü** üreticilerinin 3 zorlukla yazılması
-- [ ] **3B İzometrik Küp Sayma** (yerçekimine uygun, sütun etiketli çözüm SVG'li) ve **Küp Açınımı** üreticilerinin yazılması
+- [x] **3B İzometrik Küp Sayma** (yerçekimine uygun, sütun etiketli çözüm SVG'li) ve **Küp Açınımı** üreticilerinin yazılması
 - [ ] **Gölge Bulma**, **Ayna Yansıması** ve **Parça-Bütün** üreticilerinin yazılması
 - [ ] **Kısa Süreli Hafıza**, **Şifreleme** ve **Görsel/Kavramsal Benzeşim** üreticilerinin yazılması
 - [ ] Tüm kategoriler için otomatik **Adım Adım Türkçe Çözüm** + sesli okuma metinlerinin doğrulanması
