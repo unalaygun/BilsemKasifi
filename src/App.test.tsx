@@ -20,15 +20,16 @@ describe('BİLSEM Kaşifi Uygulama Akışı', () => {
     expect(screen.getByText('Matris Marsı')).toBeInTheDocument();
   });
 
-  it('gezegen seçimi, sekme geçişi ve Kaşif Değiştir akışlarını çalıştırır', () => {
+  it('gezegen seçimi ile aktif soru oyununu açar ve Kaşif Değiştir akışını çalıştırır', () => {
     storageService.createProfile({ name: 'Defne' });
     render(<App />);
 
     expect(screen.getByText('Defne')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Matris Marsı Çaylak seviyesi' }));
-    expect(screen.getByRole('heading', { name: /Matris Marsı — Çaylak/i })).toBeInTheDocument();
+    expect(screen.getByLabelText(/Aktif Soru Kartı/i)).toBeInTheDocument();
+    expect(screen.getByText('1/5')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /Haritaya Dön/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Üsse Dön/i }));
     expect(screen.getByRole('heading', { name: /Galaksi Haritası/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Kaşif Değiştir/i }));

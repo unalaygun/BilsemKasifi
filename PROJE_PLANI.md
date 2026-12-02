@@ -95,7 +95,7 @@ BilsemKasifi/
 
 ### 🔄 Faz 3: Galaksi Haritası (Hazırlık Oyunları) & "Çözümleri Anlat" Ekranı
 - [x] 10 gezegenden oluşan etkileşimli **Galaksi Haritası** ve zorluk kilit/yıldız sisteminin kurulması
-- [ ] Oyun içi görev akışı (kombo çarpanı, kısa süreli hafıza zamanlayıcısı, anında *"Neden Böyle?"* ipucu)
+- [x] Oyun içi görev akışı (kombo çarpanı, kısa süreli hafıza zamanlayıcısı, anında *"Neden Böyle?"* ipucu)
 - [ ] Görev bitiminde **"Çözümleri İncele & Sesli Dinle"** ekranı (*Tümü / Yanlışlarım* filtresi + *Sırayla Anlat*)
 - [ ] **Günlük 3 Uzay Görevi** ve günlük seri (streak) takip mekanizmasının eklenmesi
 

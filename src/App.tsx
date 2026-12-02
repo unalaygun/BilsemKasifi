@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Rocket, ShieldCheck, ArrowLeft } from 'lucide-react';
+import { Rocket, ShieldCheck } from 'lucide-react';
 import { AppShell } from './components/layout/AppShell';
 import { CaptainPiko } from './components/theme/CaptainPiko';
 import { SpaceBackdrop } from './components/theme/SpaceBackdrop';
 import { type AudioSettings } from './components/theme/AudioControls';
 import { ProfileSelectPage } from './pages/ProfileSelectPage';
 import { GalaxyMapPage } from './pages/GalaxyMapPage';
-import { DIFFICULTY_META } from './gamification/progression';
+import { GamePlayPage, type MissionResult } from './pages/GamePlayPage';
 import { storageService } from './services/storage/storageService';
 import { playSfx } from './services/audio/audioService';
 import { type AppTab, NAV_ITEMS } from './types/navigation';
@@ -16,7 +16,6 @@ import {
   type QuestionCategory,
   type StorageSnapshot,
 } from './types/profile';
-import { CATEGORY_META } from './types/question';
 
 export function App() {
   const [snapshot, setSnapshot] = useState<StorageSnapshot>(() => storageService.loadSnapshot());
@@ -69,6 +68,47 @@ export function App() {
     setActiveTab(tab);
   };
 
+  const handleMissionComplete = (result: MissionResult) => {
+    if (!activeProfile) return;
+    const correctCount = result.records.filter((r) => r.isCorrect).length;
+
+    storageService.updateProfile(activeProfile.id, (prev) => {
+      const catPrev = prev.progress[result.category];
+      const nextCat = {
+        ...catPrev,
+        rookieStars:
+          result.difficulty === 'rookie'
+            ? Math.max(catPrev.rookieStars, result.starsEarned)
+            : catPrev.rookieStars,
+        explorerStars:
+          result.difficulty === 'explorer'
+            ? Math.max(catPrev.explorerStars, result.starsEarned)
+            : catPrev.explorerStars,
+        captainStars:
+          result.difficulty === 'captain'
+            ? Math.max(catPrev.captainStars, result.starsEarned)
+            : catPrev.captainStars,
+        totalAnswered: catPrev.totalAnswered + result.records.length,
+        totalCorrect: catPrev.totalCorrect + correctCount,
+      };
+
+      return {
+        ...prev,
+        stars: prev.stars + result.pointsEarned,
+        coins: prev.coins + result.coinsEarned,
+        pendingChests:
+          result.starsEarned >= 2
+            ? [...prev.pendingChests, 'meteor']
+            : prev.pendingChests,
+        progress: {
+          ...prev.progress,
+          [result.category]: nextCat,
+        },
+      };
+    });
+    refreshSnapshot();
+  };
+
   if (isPickingProfile || !activeProfile) {
     return (
       <div className="relative space-starfield min-h-dvh w-full p-4 sm:p-6 md:p-8">
@@ -114,24 +154,13 @@ export function App() {
     >
       {activeTab === 'galaxy' ? (
         selectedMission ? (
-          <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#283566] p-6 space-y-5 shadow-xl">
-            <button
-              type="button"
-              onClick={() => setSelectedMission(null)}
-              className="touch-target px-4 py-2 rounded-2xl border-2 border-[#283566] bg-[#0B1026]/80 text-[#F4F7FF] font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Haritaya Dön
-            </button>
-            <h1 className="text-2xl font-black text-[#F4F7FF]">
-              {CATEGORY_META[selectedMission.category].planetName} —{' '}
-              {DIFFICULTY_META[selectedMission.difficulty].label}
-            </h1>
-            <CaptainPiko
-              mood="celebrating"
-              message="Harika seçim! Oyun içi görev akışı bir sonraki adımda (Faz 3 Madde 2) burada açılacak."
-            />
-          </section>
+          <GamePlayPage
+            category={selectedMission.category}
+            difficulty={selectedMission.difficulty}
+            audioSettings={snapshot.preferences}
+            onComplete={handleMissionComplete}
+            onExit={() => setSelectedMission(null)}
+          />
         ) : (
           <GalaxyMapPage
             explorerName={activeProfile.name}
