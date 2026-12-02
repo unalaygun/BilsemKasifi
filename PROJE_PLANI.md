@@ -121,6 +121,6 @@ BilsemKasifi/
 
 ### 🔄 Faz 7: BİLSEM 2. Aşama (Bireysel Değerlendirme) Modülleri
 - [x] **İleri ve Geri Sayı Dizisi (İşleyen Bellek):** Sesli/görsel sayı dizisini aynen veya tersten girme oyunu
-- [ ] **Küplerle Desen Kurma (Blok Tasarımı):** 2×2 ve 3×3 hedef deseni dokunarak 90° döndürülen bloklarla inşa etme
+- [x] **Küplerle Desen Kurma (Blok Tasarımı):** 2×2 ve 3×3 hedef deseni dokunarak 90° döndürülen bloklarla inşa etme
 - [ ] **Olay Sıralama (Mantıksal Zaman Akışı):** Karışık sahne kartlarını mantıklı sıraya dizme ve sesli anlatım
 - [ ] **Sözel Muhakeme & 2. Aşama Üssü Entegrasyonu:** Kavram benzerliği/yargılama kartları ve ana haritaya bağlama
