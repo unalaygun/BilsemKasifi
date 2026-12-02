@@ -11,6 +11,7 @@ import { ExamSimulatorPage } from './pages/ExamSimulatorPage';
 import { ParentReportPage } from './pages/ParentReportPage';
 import { SpeedArenaPage } from './pages/SpeedArenaPage';
 import { DuelPage } from './pages/DuelPage';
+import { Stage2HubPage } from './pages/Stage2HubPage';
 import { ChestOpenModal } from './components/modals/ChestOpenModal';
 import { applyDailyActivity } from './gamification/dailyTasks';
 import { generateSmartTrainingSet } from './gamification/smartPractice';
@@ -45,6 +46,7 @@ export function App() {
   const [openedChestReward, setOpenedChestReward] = useState<ChestReward | null>(null);
   const [inSpeedArena, setInSpeedArena] = useState(false);
   const [inDuel, setInDuel] = useState(false);
+  const [inStage2, setInStage2] = useState(false);
 
   const activeProfile =
     snapshot.profiles.find((p) => p.id === snapshot.activeProfileId) ?? null;
@@ -85,6 +87,7 @@ export function App() {
     setSelectedMission(null);
     setInSpeedArena(false);
     setInDuel(false);
+    setInStage2(false);
     setActiveTab(tab);
   };
 
@@ -284,6 +287,19 @@ export function App() {
             }}
             onExit={() => setInDuel(false)}
           />
+        ) : inStage2 ? (
+          <Stage2HubPage
+            audioSettings={snapshot.preferences}
+            onReward={(pts, cns) => {
+              storageService.updateProfile(activeProfile.id, (prev) => ({
+                ...prev,
+                stars: prev.stars + pts,
+                coins: prev.coins + cns,
+              }));
+              refreshSnapshot();
+            }}
+            onExit={() => setInStage2(false)}
+          />
         ) : selectedMission ? (
           <GamePlayPage
             category={selectedMission.category}
@@ -322,6 +338,10 @@ export function App() {
             onStartDuel={() => {
               playSfx('click', snapshot.preferences.sfxEnabled);
               setInDuel(true);
+            }}
+            onStartStage2={() => {
+              playSfx('click', snapshot.preferences.sfxEnabled);
+              setInStage2(true);
             }}
           />
         )

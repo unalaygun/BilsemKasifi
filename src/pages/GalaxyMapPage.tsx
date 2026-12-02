@@ -1,4 +1,4 @@
-import { Lock, Play, Star, Flame, CalendarCheck, Brain, Zap, Swords } from 'lucide-react';
+import { Lock, Play, Star, Flame, CalendarCheck, Brain, Zap, Swords, GraduationCap } from 'lucide-react';
 import {
   ALL_CATEGORIES,
   type CategoryProgress,
@@ -27,6 +27,7 @@ interface GalaxyMapPageProps {
   onStartSmartTraining?: () => void;
   onStartSpeedArena?: () => void;
   onStartDuel?: () => void;
+  onStartStage2?: () => void;
 }
 
 function PlanetBadge({ color, index }: { color: string; index: number }) {
@@ -65,6 +66,7 @@ export function GalaxyMapPage({
   onStartSmartTraining,
   onStartSpeedArena,
   onStartDuel,
+  onStartStage2,
 }: GalaxyMapPageProps) {
   const totalStars = getGalaxyTotalStars(progress);
   const maxStars = ALL_CATEGORIES.length * 9;
@@ -243,6 +245,33 @@ export function GalaxyMapPage({
           >
             <Swords className="w-4 h-4" />
             Düelloya Başla
+          </button>
+        </section>
+      )}
+
+      {/* Stage 2: Individual Evaluation Hub */}
+      {onStartStage2 && (
+        <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#10B981]/60 p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#10B981]/20 border border-[#10B981] text-[#6EE7B7] flex items-center justify-center shrink-0">
+              <GraduationCap className="w-6 h-6" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-black text-[#F4F7FF]">
+                2. Aşama: Uzman Galaksisi (ASİS / WISC)
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-[#C7D2FE]">
+                Ters sayı dizisi, küplerle desen kurma, olay sıralama ve sözel muhakeme!
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onStartStage2}
+            className="touch-target btn-3d px-5 py-2.5 rounded-2xl bg-[#10B981] text-[#0B1026] font-black text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer shrink-0"
+          >
+            <GraduationCap className="w-4 h-4" />
+            2. Aşamaya Geç
           </button>
         </section>
       )}
