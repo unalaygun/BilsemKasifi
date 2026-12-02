@@ -8,7 +8,8 @@ export type QuestionCategory =
   | 'piece'
   | 'memory'
   | 'cipher'
-  | 'analogy';
+  | 'analogy'
+  | 'paperFold';
 
 export const ALL_CATEGORIES: QuestionCategory[] = [
   'matrix',
@@ -21,6 +22,7 @@ export const ALL_CATEGORIES: QuestionCategory[] = [
   'memory',
   'cipher',
   'analogy',
+  'paperFold',
 ];
 
 export type DifficultyLevel = 'rookie' | 'explorer' | 'captain';

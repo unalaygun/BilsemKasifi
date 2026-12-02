@@ -14,6 +14,7 @@ import { generateMirrorQuestion } from './generators/mirrorGenerator';
 import { generatePatternQuestion } from './generators/patternGenerator';
 import { generatePieceQuestion } from './generators/pieceGenerator';
 import { generateShadowQuestion } from './generators/shadowGenerator';
+import { generatePaperFoldQuestion } from './generators/paperFoldGenerator';
 import { shuffle } from './utils/random';
 
 const GENERATOR_MAP: Record<QuestionCategory, (difficulty: DifficultyLevel) => Question> = {
@@ -27,6 +28,7 @@ const GENERATOR_MAP: Record<QuestionCategory, (difficulty: DifficultyLevel) => Q
   memory: generateMemoryQuestion,
   cipher: generateCipherQuestion,
   analogy: generateAnalogyQuestion,
+  paperFold: generatePaperFoldQuestion,
 };
 
 export function generateQuestion(

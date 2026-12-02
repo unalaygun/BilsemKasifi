@@ -109,4 +109,11 @@ export const CATEGORY_META: Record<QuestionCategory, CategoryMeta> = {
     shortDesc: 'İki görsel veya kavram arasındaki ilişkiyi uygula.',
     accent: '#F43F5E',
   },
+  paperFold: {
+    category: 'paperFold',
+    title: 'Kağıt Katlama & Kesme',
+    planetName: 'Katlama İstasyonu',
+    shortDesc: 'Katlanıp delinen kağıdın açılınca nasıl görüneceğini bul.',
+    accent: '#06B6D4',
+  },
 };

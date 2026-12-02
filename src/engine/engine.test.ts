@@ -38,9 +38,9 @@ describe('Birleşik Soru Motoru ve Türkçe Çözüm Anlatımı', () => {
     expect(new Set(set.map((q) => q.signature)).size).toBe(5);
   });
 
-  it('generateExamQuestions tüm 10 kategoriden dengeli deneme sınavı üretir', () => {
+  it('generateExamQuestions tüm kategorilerden dengeli deneme sınavı üretir', () => {
     const exam = generateExamQuestions(2);
-    expect(exam).toHaveLength(20);
+    expect(exam).toHaveLength(ALL_CATEGORIES.length * 2);
     for (const category of ALL_CATEGORIES) {
       expect(exam.filter((q) => q.category === category)).toHaveLength(2);
     }

@@ -52,13 +52,13 @@ describe('ExamSimulatorPage ve ParentReportPage', () => {
     expect(screen.getByText(/Örnekleri İzleyelim \/ Alıştırma \(1\/2\)/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Alıştırmayı Atla & Sınava Geç/i }));
-    expect(screen.getByText(/Soru 1 \/ 10/i)).toBeInTheDocument();
+    expect(screen.getByText(/Soru 1 \/ 11/i)).toBeInTheDocument();
 
-    for (let i = 0; i < 10; i += 1) {
+    for (let i = 0; i < 11; i += 1) {
       fireEvent.click(screen.getByRole('button', { name: /A şıkkı/i }));
       fireEvent.click(
         screen.getByRole('button', {
-          name: i === 9 ? /Sınavı Bitir/i : /Sonraki Soru/i,
+          name: i === 10 ? /Sınavı Bitir/i : /Sonraki Soru/i,
         })
       );
     }
