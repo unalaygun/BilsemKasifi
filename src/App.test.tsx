@@ -17,16 +17,19 @@ describe('BİLSEM Kaşifi Uygulama Akışı', () => {
 
     expect(screen.getByRole('heading', { name: /Galaksi Haritası/i })).toBeInTheDocument();
     expect(screen.getByText('Ali')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: /Kaptan Piko/i })).toBeInTheDocument();
+    expect(screen.getByText('Matris Marsı')).toBeInTheDocument();
   });
 
-  it('Kaşif Değiştir ve Görevi Başlat akışlarını çalıştırır', () => {
+  it('gezegen seçimi, sekme geçişi ve Kaşif Değiştir akışlarını çalıştırır', () => {
     storageService.createProfile({ name: 'Defne' });
     render(<App />);
 
     expect(screen.getByText('Defne')).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /Görevi Başlat/i }));
-    expect(screen.getByRole('heading', { name: /Sınav Simülatörü/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Matris Marsı Çaylak seviyesi' }));
+    expect(screen.getByRole('heading', { name: /Matris Marsı — Çaylak/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Haritaya Dön/i }));
+    expect(screen.getByRole('heading', { name: /Galaksi Haritası/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Kaşif Değiştir/i }));
     expect(screen.getByRole('heading', { name: /Uzay Kaşifini Seç/i })).toBeInTheDocument();

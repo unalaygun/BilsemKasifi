@@ -1,14 +1,22 @@
 import { useState } from 'react';
-import { Rocket, ShieldCheck, Smartphone, Tablet, Monitor, Volume2 } from 'lucide-react';
+import { Rocket, ShieldCheck, ArrowLeft } from 'lucide-react';
 import { AppShell } from './components/layout/AppShell';
 import { CaptainPiko } from './components/theme/CaptainPiko';
 import { SpaceBackdrop } from './components/theme/SpaceBackdrop';
 import { type AudioSettings } from './components/theme/AudioControls';
 import { ProfileSelectPage } from './pages/ProfileSelectPage';
+import { GalaxyMapPage } from './pages/GalaxyMapPage';
+import { DIFFICULTY_META } from './gamification/progression';
 import { storageService } from './services/storage/storageService';
-import { playSfx, speakTurkish } from './services/audio/audioService';
+import { playSfx } from './services/audio/audioService';
 import { type AppTab, NAV_ITEMS } from './types/navigation';
-import { type AvatarBaseId, type StorageSnapshot } from './types/profile';
+import {
+  type AvatarBaseId,
+  type DifficultyLevel,
+  type QuestionCategory,
+  type StorageSnapshot,
+} from './types/profile';
+import { CATEGORY_META } from './types/question';
 
 export function App() {
   const [snapshot, setSnapshot] = useState<StorageSnapshot>(() => storageService.loadSnapshot());
@@ -16,6 +24,10 @@ export function App() {
   const [isPickingProfile, setIsPickingProfile] = useState<boolean>(
     () => !storageService.getActiveProfile()
   );
+  const [selectedMission, setSelectedMission] = useState<{
+    category: QuestionCategory;
+    difficulty: DifficultyLevel;
+  } | null>(null);
 
   const activeProfile =
     snapshot.profiles.find((p) => p.id === snapshot.activeProfileId) ?? null;
@@ -53,6 +65,7 @@ export function App() {
 
   const handleTabChange = (tab: AppTab) => {
     playSfx('click', snapshot.preferences.sfxEnabled);
+    setSelectedMission(null);
     setActiveTab(tab);
   };
 
@@ -75,7 +88,6 @@ export function App() {
   }
 
   const currentNav = NAV_ITEMS.find((item) => item.id === activeTab) ?? NAV_ITEMS[0];
-  const welcomeMessage = `Merhaba ${activeProfile.name}! Yıldız yakıtını toplamak için gezegenleri tek tek keşfetmeye hazır mısın?`;
 
   return (
     <AppShell
@@ -100,68 +112,68 @@ export function App() {
       coins={activeProfile.coins}
       onOpenProfiles={() => setIsPickingProfile(true)}
     >
-      <div className="space-y-6">
-        <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#283566] p-5 sm:p-7 space-y-5 shadow-xl">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+      {activeTab === 'galaxy' ? (
+        selectedMission ? (
+          <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#283566] p-6 space-y-5 shadow-xl">
+            <button
+              type="button"
+              onClick={() => setSelectedMission(null)}
+              className="touch-target px-4 py-2 rounded-2xl border-2 border-[#283566] bg-[#0B1026]/80 text-[#F4F7FF] font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Haritaya Dön
+            </button>
+            <h1 className="text-2xl font-black text-[#F4F7FF]">
+              {CATEGORY_META[selectedMission.category].planetName} —{' '}
+              {DIFFICULTY_META[selectedMission.difficulty].label}
+            </h1>
+            <CaptainPiko
+              mood="celebrating"
+              message="Harika seçim! Oyun içi görev akışı bir sonraki adımda (Faz 3 Madde 2) burada açılacak."
+            />
+          </section>
+        ) : (
+          <GalaxyMapPage
+            explorerName={activeProfile.name}
+            progress={activeProfile.progress}
+            onStartMission={(category, difficulty) => {
+              playSfx('click', snapshot.preferences.sfxEnabled);
+              setSelectedMission({ category, difficulty });
+            }}
+          />
+        )
+      ) : (
+        <div className="space-y-6">
+          <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#283566] p-5 sm:p-7 space-y-4 shadow-xl">
             <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-sm font-extrabold bg-[#00B8D9]/20 text-[#67E8F9] border border-[#00B8D9]/40">
               {currentNav.label}
             </span>
-            <span className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#A5B4DF]">
-              <Smartphone className="w-4 h-4" />
-              <Tablet className="w-4 h-4" />
-              <Monitor className="w-4 h-4" />
-              PWA & Dokunmatik Uyumlu
-            </span>
-          </div>
-
-          <div className="space-y-2">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#F4F7FF]">
+            <h1 className="text-2xl sm:text-3xl font-black text-[#F4F7FF]">
               {currentNav.label}
             </h1>
-            <p className="text-base sm:text-lg text-[#C7D2FE] leading-relaxed">
-              {currentNav.description}
-            </p>
-          </div>
+            <p className="text-base sm:text-lg text-[#C7D2FE]">{currentNav.description}</p>
+            <CaptainPiko
+              mood="thinking"
+              message="Bu bölüm sıradaki fazlarda aktif olacak!"
+            />
+          </section>
 
-          <CaptainPiko mood="happy" message={welcomeMessage} />
-        </section>
-
-        <section
-          aria-label="Soru Kartı Önizleme"
-          className="rounded-3xl bg-[#FAFBFD] text-[#1A2238] border-2 border-[#D8E2F3] p-5 sm:p-7 space-y-4 shadow-lg"
-        >
-          <div className="flex items-center gap-2 text-sm font-extrabold text-[#00B8D9]">
-            <ShieldCheck className="w-5 h-5" />
-            <span>Aydınlık Görev Alanı (7–8 Yaş Yüksek Netlik Modu)</span>
-          </div>
-          <p className="text-lg sm:text-xl font-bold leading-snug">
-            Tüm cihazlarda büyük dokunmatik hedeflerle çalışmaya hazırız!
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 pt-1">
+          <section className="rounded-3xl bg-[#FAFBFD] text-[#1A2238] border-2 border-[#D8E2F3] p-5 sm:p-7 space-y-4 shadow-lg">
+            <div className="flex items-center gap-2 text-sm font-extrabold text-[#00B8D9]">
+              <ShieldCheck className="w-5 h-5" />
+              <span>Galaksi Haritasına Dön</span>
+            </div>
             <button
               type="button"
-              onClick={() => handleTabChange('exam')}
+              onClick={() => handleTabChange('galaxy')}
               className="touch-target btn-3d inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFB800] hover:bg-[#F59E0B] text-[#1A2238] text-lg font-extrabold cursor-pointer"
             >
               <Rocket className="w-5 h-5" />
-              Görevi Başlat
+              Gezegenlere Git
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                playSfx('success', snapshot.preferences.sfxEnabled);
-                speakTurkish(welcomeMessage, {
-                  enabled: snapshot.preferences.narrationEnabled,
-                });
-              }}
-              className="touch-target inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border-2 border-[#D8E2F3] bg-white hover:border-[#00B8D9] text-[#1A2238] text-base font-extrabold cursor-pointer"
-            >
-              <Volume2 className="w-5 h-5 text-[#00B8D9]" />
-              Kaptan Piko’yu Dinle
-            </button>
-          </div>
-        </section>
-      </div>
+          </section>
+        </div>
+      )}
     </AppShell>
   );
 }
