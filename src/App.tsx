@@ -7,6 +7,7 @@ import { type AudioSettings } from './components/theme/AudioControls';
 import { ProfileSelectPage } from './pages/ProfileSelectPage';
 import { GalaxyMapPage } from './pages/GalaxyMapPage';
 import { GamePlayPage, type MissionResult } from './pages/GamePlayPage';
+import { applyDailyActivity } from './gamification/dailyTasks';
 import { storageService } from './services/storage/storageService';
 import { playSfx } from './services/audio/audioService';
 import { type AppTab, NAV_ITEMS } from './types/navigation';
@@ -92,19 +93,20 @@ export function App() {
         totalCorrect: catPrev.totalCorrect + correctCount,
       };
 
-      return {
+      const updatedBase = {
         ...prev,
         stars: prev.stars + result.pointsEarned,
         coins: prev.coins + result.coinsEarned,
         pendingChests:
           result.starsEarned >= 2
-            ? [...prev.pendingChests, 'meteor']
+            ? [...prev.pendingChests, 'meteor' as const]
             : prev.pendingChests,
         progress: {
           ...prev.progress,
           [result.category]: nextCat,
         },
       };
+      return applyDailyActivity(updatedBase);
     });
     refreshSnapshot();
   };
@@ -165,6 +167,9 @@ export function App() {
           <GalaxyMapPage
             explorerName={activeProfile.name}
             progress={activeProfile.progress}
+            streakDays={activeProfile.streakDays}
+            dailyTasksDate={activeProfile.dailyTasksDate}
+            dailyTasksCompleted={activeProfile.dailyTasksCompleted}
             onStartMission={(category, difficulty) => {
               playSfx('click', snapshot.preferences.sfxEnabled);
               setSelectedMission({ category, difficulty });

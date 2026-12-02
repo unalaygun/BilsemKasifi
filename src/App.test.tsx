@@ -17,7 +17,7 @@ describe('BİLSEM Kaşifi Uygulama Akışı', () => {
 
     expect(screen.getByRole('heading', { name: /Galaksi Haritası/i })).toBeInTheDocument();
     expect(screen.getByText('Ali')).toBeInTheDocument();
-    expect(screen.getByText('Matris Marsı')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Matris Marsı' })).toBeInTheDocument();
   });
 
   it('gezegen seçimi ile aktif soru oyununu açar ve Kaşif Değiştir akışını çalıştırır', () => {

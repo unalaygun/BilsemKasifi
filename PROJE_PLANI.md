@@ -93,11 +93,11 @@ BilsemKasifi/
 - [x] **Kısa Süreli Hafıza**, **Şifreleme** ve **Görsel/Kavramsal Benzeşim** üreticilerinin yazılması
 - [x] Tüm kategoriler için otomatik **Adım Adım Türkçe Çözüm** + sesli okuma metinlerinin doğrulanması
 
-### 🔄 Faz 3: Galaksi Haritası (Hazırlık Oyunları) & "Çözümleri Anlat" Ekranı
+### ✅ Faz 3: Galaksi Haritası (Hazırlık Oyunları) & "Çözümleri Anlat" Ekranı
 - [x] 10 gezegenden oluşan etkileşimli **Galaksi Haritası** ve zorluk kilit/yıldız sisteminin kurulması
 - [x] Oyun içi görev akışı (kombo çarpanı, kısa süreli hafıza zamanlayıcısı, anında *"Neden Böyle?"* ipucu)
 - [x] Görev bitiminde **"Çözümleri İncele & Sesli Dinle"** ekranı (*Tümü / Yanlışlarım* filtresi + *Sırayla Anlat*)
-- [ ] **Günlük 3 Uzay Görevi** ve günlük seri (streak) takip mekanizmasının eklenmesi
+- [x] **Günlük 3 Uzay Görevi** ve günlük seri (streak) takip mekanizmasının eklenmesi
 
 ### ⏳ Faz 4: Oyunlaştırma — Sandık Açma, Avatar Atölyesi, Rozetler & Uzay Ligi
 - [ ] **Meteor / Yıldız / Galaksi Sandığı** açma animasyonu, konfeti ve nadir eşya düşürme sistemi

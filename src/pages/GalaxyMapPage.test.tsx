@@ -17,9 +17,10 @@ describe('GalaxyMapPage 10 Gezegen Haritası', () => {
       />
     );
 
-    expect(screen.getByText('Matris Marsı')).toBeInTheDocument();
-    expect(screen.getByText('Küp Satürnü')).toBeInTheDocument();
-    expect(screen.getByText('Bağlantı Gezegeni')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Matris Marsı' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Küp Satürnü' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bağlantı Gezegeni' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Bugünün 3 Uzay Görevi/i })).toBeInTheDocument();
 
     const matrixExplorerBtn = screen.getByRole('button', {
       name: 'Matris Marsı Kaşif seviyesi',

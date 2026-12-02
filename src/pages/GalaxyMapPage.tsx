@@ -1,4 +1,4 @@
-import { Lock, Play, Star } from 'lucide-react';
+import { Lock, Play, Star, Flame, CalendarCheck } from 'lucide-react';
 import {
   ALL_CATEGORIES,
   type CategoryProgress,
@@ -15,10 +15,14 @@ import {
   getStarsForDifficulty,
   isDifficultyUnlocked,
 } from '../gamification/progression';
+import { getDailyCategories, getLocalDateKey } from '../gamification/dailyTasks';
 
 interface GalaxyMapPageProps {
   explorerName: string;
   progress: Record<QuestionCategory, CategoryProgress>;
+  streakDays?: number;
+  dailyTasksDate?: string | null;
+  dailyTasksCompleted?: number;
   onStartMission: (category: QuestionCategory, difficulty: DifficultyLevel) => void;
 }
 
@@ -51,11 +55,17 @@ function PlanetBadge({ color, index }: { color: string; index: number }) {
 export function GalaxyMapPage({
   explorerName,
   progress,
+  streakDays = 0,
+  dailyTasksDate = null,
+  dailyTasksCompleted = 0,
   onStartMission,
 }: GalaxyMapPageProps) {
   const totalStars = getGalaxyTotalStars(progress);
   const maxStars = ALL_CATEGORIES.length * 9;
   const percent = Math.round((totalStars / maxStars) * 100);
+  const todayKey = getLocalDateKey();
+  const dailyDone = dailyTasksDate === todayKey ? Math.min(3, dailyTasksCompleted) : 0;
+  const dailyCategories = getDailyCategories(todayKey);
 
   return (
     <div className="space-y-6">
@@ -91,6 +101,63 @@ export function GalaxyMapPage({
           mood="happy"
           message={`Hazır mısın ${explorerName}? Bir gezegen seç ve Çaylak seviyesinden başlayarak yıldızları topla!`}
         />
+      </section>
+
+      {/* Daily 3 Space Tasks & Streak */}
+      <section
+        aria-label="Günlük Uzay Görevleri"
+        className="rounded-3xl bg-[#162044]/95 border-2 border-[#283566] p-5 sm:p-6 space-y-4 shadow-lg"
+      >
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5">
+            <CalendarCheck className="w-6 h-6 text-[#67E8F9]" />
+            <div>
+              <h2 className="text-lg sm:text-xl font-black text-[#F4F7FF]">
+                Bugünün 3 Uzay Görevi
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-[#A5B4DF]">
+                3 görevi tamamla, +25 Yıldız Tozu ve Yıldız Sandığı kazan!
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-extrabold tabular-nums">
+            <span className="px-3 py-1.5 rounded-xl bg-[#0B1026]/80 border border-[#283566] text-[#FFB800] inline-flex items-center gap-1.5">
+              <Flame className="w-4 h-4 fill-current" />
+              {streakDays} Günlük Seri
+            </span>
+            <span className="px-3 py-1.5 rounded-xl bg-[#00B8D9]/20 border border-[#00B8D9]/50 text-[#67E8F9]">
+              {dailyDone}/3 Tamamlandı
+            </span>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {dailyCategories.map((cat, i) => {
+            const meta = CATEGORY_META[cat];
+            const isCompleted = i < dailyDone;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => onStartMission(cat, 'rookie')}
+                className={`touch-target rounded-2xl border-2 p-3.5 text-left flex items-center justify-between gap-3 cursor-pointer transition ${
+                  isCompleted
+                    ? 'bg-[#16A34A]/15 border-[#16A34A]/60 text-[#F4F7FF]'
+                    : 'bg-[#0B1026]/80 border-[#283566] hover:border-[#FFB800] text-[#F4F7FF]'
+                }`}
+              >
+                <div className="min-w-0">
+                  <p className="text-xs font-extrabold text-[#67E8F9]">
+                    {i + 1}. Görev {isCompleted ? '✓' : ''}
+                  </p>
+                  <p className="text-sm sm:text-base font-black truncate">{meta.planetName}</p>
+                </div>
+                <Play className="w-5 h-5 text-[#FFB800] fill-current shrink-0" />
+              </button>
+            );
+          })}
+        </div>
       </section>
 
       {/* 10 Planets Grid */}
