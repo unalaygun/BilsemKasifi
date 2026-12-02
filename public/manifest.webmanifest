@@ -1,0 +1,21 @@
+{
+  "name": "BİLSEM Kaşifi — Uzay Zeka Macerası",
+  "short_name": "BİLSEM Kaşifi",
+  "description": "2. sınıf öğrencileri için BİLSEM 1. aşama sınav simülatörü ve oyunlaştırılmış zeka geliştirme platformu.",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1026",
+  "theme_color": "#0B1026",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

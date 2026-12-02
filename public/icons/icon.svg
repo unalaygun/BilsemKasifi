@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#1E2D66" />
+      <stop offset="100%" stop-color="#0B1026" />
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <circle cx="110" cy="120" r="8" fill="#FFB800" />
+  <circle cx="408" cy="108" r="6" fill="#67E8F9" />
+  <circle cx="395" cy="390" r="8" fill="#FFB800" />
+  <circle cx="122" cy="382" r="5" fill="#FFFFFF" opacity="0.8" />
+  <!-- Rocket Body -->
+  <g transform="translate(256 264) rotate(-30)">
+    <path d="M0 -138 C46 -86 58 -16 48 64 L-48 64 C-58 -16 -46 -86 0 -138 Z" fill="#FAFBFD" stroke="#1A2238" stroke-width="10" />
+    <path d="M0 -138 C24 -108 38 -72 44 -34 L-44 -34 C-38 -72 -24 -108 0 -138 Z" fill="#FFB800" />
+    <circle cx="0" cy="-2" r="28" fill="#00B8D9" stroke="#1A2238" stroke-width="8" />
+    <circle cx="-7" cy="-8" r="8" fill="#E6F9FC" />
+    <path d="M-48 22 L-88 76 L-44 64 Z" fill="#F43F5E" stroke="#1A2238" stroke-width="8" stroke-linejoin="round" />
+    <path d="M48 22 L88 76 L44 64 Z" fill="#F43F5E" stroke="#1A2238" stroke-width="8" stroke-linejoin="round" />
+    <path d="M-24 64 L0 124 L24 64 Z" fill="#F59E0B" />
+    <path d="M-12 64 L0 100 L12 64 Z" fill="#FDE047" />
+  </g>
+</svg>

@@ -1,0 +1,243 @@
+import { type FormEvent, useState } from 'react';
+import { Rocket, UserPlus, Trash2, Check, Star, ArrowLeft } from 'lucide-react';
+import { type AvatarBaseId, type ExplorerProfile } from '../types/profile';
+import { CaptainPiko } from '../components/theme/CaptainPiko';
+
+const AVATAR_STYLES: Array<{
+  id: AvatarBaseId;
+  label: string;
+  bg: string;
+  accent: string;
+}> = [
+  { id: 'astronaut-cyan', label: 'Turkuaz Kaşif', bg: '#00B8D9', accent: '#67E8F9' },
+  { id: 'astronaut-gold', label: 'Yıldız Sarısı', bg: '#FFB800', accent: '#FDE68A' },
+  { id: 'astronaut-violet', label: 'Nebula Moru', bg: '#8B5CF6', accent: '#DDD6FE' },
+  { id: 'astronaut-emerald', label: 'Gezegen Yeşili', bg: '#10B981', accent: '#A7F3D0' },
+];
+
+interface ProfileSelectPageProps {
+  profiles: ExplorerProfile[];
+  activeProfileId: string | null;
+  onSelectProfile: (profileId: string) => void;
+  onCreateProfile: (name: string, avatarBaseId: AvatarBaseId) => void;
+  onDeleteProfile: (profileId: string) => void;
+  onCancel?: () => void;
+}
+
+export function ProfileSelectPage({
+  profiles,
+  activeProfileId,
+  onSelectProfile,
+  onCreateProfile,
+  onDeleteProfile,
+  onCancel,
+}: ProfileSelectPageProps) {
+  const [name, setName] = useState('');
+  const [selectedBase, setSelectedBase] = useState<AvatarBaseId>('astronaut-cyan');
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  const handleSubmit = (event: FormEvent) => {
+    event.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed) {
+      setErrorMsg('Lütfen kaşif adını yaz (örneğin: Elif veya Deniz).');
+      return;
+    }
+    setErrorMsg(null);
+    onCreateProfile(trimmed, selectedBase);
+    setName('');
+  };
+
+  return (
+    <div className="w-full max-w-4xl mx-auto space-y-6">
+      <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#283566] p-5 sm:p-7 space-y-5 shadow-xl">
+        <div className="flex items-center justify-between gap-3 flex-wrap">
+          <div>
+            <p className="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#67E8F9]">
+              Çoklu Yerel Profil
+            </p>
+            <h1 className="text-2xl sm:text-3xl font-black text-[#F4F7FF]">
+              Uzay Kaşifini Seç
+            </h1>
+          </div>
+          {onCancel && activeProfileId && (
+            <button
+              type="button"
+              onClick={onCancel}
+              className="touch-target px-4 py-2 rounded-2xl border-2 border-[#283566] bg-[#0B1026]/80 text-[#F4F7FF] font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Üsse Dön
+            </button>
+          )}
+        </div>
+
+        <CaptainPiko
+          mood="happy"
+          message={
+            profiles.length === 0
+              ? 'Hoş geldin! İlk uzay kaşifini oluştur ve maceraya hemen başla.'
+              : 'Hangi kaşif bugün uçuşa çıkıyor? Seçebilir veya yeni kaşif ekleyebilirsin.'
+          }
+        />
+
+        {profiles.length > 0 && (
+          <div className="space-y-3">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#F4F7FF]">
+              Kayıtlı Kaşifler ({profiles.length})
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              {profiles.map((profile) => {
+                const style =
+                  AVATAR_STYLES.find((s) => s.id === profile.avatar.baseId) ?? AVATAR_STYLES[0];
+                const isActive = profile.id === activeProfileId;
+                const isConfirming = confirmDeleteId === profile.id;
+
+                return (
+                  <div
+                    key={profile.id}
+                    className={`rounded-2xl border-2 p-4 flex flex-col gap-3 transition ${
+                      isActive
+                        ? 'bg-[#00B8D9]/15 border-[#00B8D9]'
+                        : 'bg-[#0B1026]/75 border-[#283566]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div
+                          className="w-12 h-12 rounded-2xl flex items-center justify-center text-[#1A2238] font-black text-xl shrink-0"
+                          style={{ backgroundColor: style.bg }}
+                        >
+                          {profile.name.slice(0, 1).toUpperCase()}
+                        </div>
+                        <div className="min-w-0">
+                          <p className="text-lg font-black text-[#F4F7FF] truncate">
+                            {profile.name}
+                          </p>
+                          <p className="text-xs font-bold text-[#FFB800] inline-flex items-center gap-1 tabular-nums">
+                            <Star className="w-3.5 h-3.5 fill-current" />
+                            {profile.stars} Yıldız Tozu
+                          </p>
+                        </div>
+                      </div>
+
+                      {!isConfirming ? (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmDeleteId(profile.id)}
+                          aria-label={`${profile.name} profilini sil`}
+                          className="touch-target px-3 rounded-xl border border-[#283566] text-[#A5B4DF] hover:text-[#FDE68A] hover:border-[#F59E0B] inline-flex items-center justify-center cursor-pointer"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      ) : (
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onDeleteProfile(profile.id);
+                              setConfirmDeleteId(null);
+                            }}
+                            className="px-3 py-2 rounded-xl bg-[#F59E0B] text-[#1A2238] text-xs font-extrabold cursor-pointer"
+                          >
+                            Evet, Sil
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmDeleteId(null)}
+                            className="px-3 py-2 rounded-xl bg-[#162044] text-[#F4F7FF] text-xs font-bold cursor-pointer"
+                          >
+                            Vazgeç
+                          </button>
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => onSelectProfile(profile.id)}
+                      className="touch-target w-full rounded-xl bg-[#FFB800] hover:bg-[#F59E0B] text-[#1A2238] font-extrabold text-base inline-flex items-center justify-center gap-2 cursor-pointer"
+                    >
+                      <Check className="w-5 h-5" />
+                      {isActive ? 'Bu Kaşifle Devam Et' : 'Kaşifi Seç'}
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </section>
+
+      {/* Create New Profile Card (Bright clear input area) */}
+      <section className="rounded-3xl bg-[#FAFBFD] text-[#1A2238] border-2 border-[#D8E2F3] p-5 sm:p-7 shadow-lg">
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div className="flex items-center gap-2 text-base font-extrabold text-[#00B8D9]">
+            <UserPlus className="w-5 h-5" />
+            <span>Yeni Kaşif Oluştur</span>
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="explorer-name" className="block text-base font-extrabold">
+              Kaşifin Adı
+            </label>
+            <input
+              id="explorer-name"
+              type="text"
+              maxLength={24}
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (errorMsg) setErrorMsg(null);
+              }}
+              placeholder="Örn: Zeynep, Kerem..."
+              className="w-full min-h-[56px] px-4 rounded-2xl border-2 border-[#D8E2F3] bg-white text-lg font-bold text-[#1A2238] focus:outline-none focus:border-[#00B8D9]"
+            />
+            {errorMsg && (
+              <p role="alert" className="text-sm font-bold text-[#B45309] bg-[#FEF3C7] px-3 py-2 rounded-xl">
+                {errorMsg}
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <span className="block text-base font-extrabold">Uzay Rengini Seç</span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              {AVATAR_STYLES.map((style) => {
+                const active = selectedBase === style.id;
+                return (
+                  <button
+                    key={style.id}
+                    type="button"
+                    onClick={() => setSelectedBase(style.id)}
+                    aria-pressed={active}
+                    className={`touch-target rounded-2xl border-2 px-3 py-2.5 flex items-center gap-2.5 font-extrabold text-sm cursor-pointer transition ${
+                      active
+                        ? 'border-[#00B8D9] bg-[#E6F9FC]'
+                        : 'border-[#D8E2F3] bg-white hover:border-[#94A3B8]'
+                    }`}
+                  >
+                    <span
+                      className="w-6 h-6 rounded-full shrink-0 border border-[#1A2238]/20"
+                      style={{ backgroundColor: style.bg }}
+                    />
+                    <span className="truncate">{style.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            className="touch-target btn-3d w-full sm:w-auto px-8 py-3 rounded-2xl bg-[#FFB800] hover:bg-[#F59E0B] text-[#1A2238] text-lg font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <Rocket className="w-5 h-5" />
+            Uzaya Katıl
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}
