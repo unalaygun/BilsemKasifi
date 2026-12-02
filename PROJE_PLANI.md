@@ -99,11 +99,11 @@ BilsemKasifi/
 - [x] Görev bitiminde **"Çözümleri İncele & Sesli Dinle"** ekranı (*Tümü / Yanlışlarım* filtresi + *Sırayla Anlat*)
 - [x] **Günlük 3 Uzay Görevi** ve günlük seri (streak) takip mekanizmasının eklenmesi
 
-### ⏳ Faz 4: Oyunlaştırma — Sandık Açma, Avatar Atölyesi, Rozetler & Uzay Ligi
-- [ ] **Meteor / Yıldız / Galaksi Sandığı** açma animasyonu, konfeti ve nadir eşya düşürme sistemi
-- [ ] **Astronot Atölyesi:** Kask, kıyafet, pelerin, uzay aracı ve yoldaş özelleştirme ekranı
-- [ ] **Rozet Dolabı:** 15+ başarı rozeti ve anlık rozet kazanım bildirimi
-- [ ] **Haftalık Uzay Ligi:** Öğrenci puanına göre dinamik ölçeklenen sanal kaşif sıralaması (Bronz/Gümüş/Altın/Süpernova)
+### ✅ Faz 4: Oyunlaştırma — Sandık Açma, Avatar Atölyesi, Rozetler & Uzay Ligi
+- [x] **Meteor / Yıldız / Galaksi Sandığı** açma animasyonu, konfeti ve nadir eşya düşürme sistemi
+- [x] **Astronot Atölyesi:** Kask, kıyafet, pelerin, uzay aracı ve yoldaş özelleştirme ekranı
+- [x] **Rozet Dolabı:** 15+ başarı rozeti ve anlık rozet kazanım bildirimi
+- [x] **Haftalık Uzay Ligi:** Öğrenci puanına göre dinamik ölçeklenen sanal kaşif sıralaması (Bronz/Gümüş/Altın/Süpernova)
 
 ### ⏳ Faz 5: Gerçek BİLSEM Sınav Simülatörü, Veli Raporu, PWA & Final
 - [ ] **Resmi Sınav Simülatörü:** Başta 2 soruluk sesli *"Örnekleri İzleyelim / Alıştırma"* turu, soru bazlı süre sayacı, *"Yanlış doğruyu götürmez"* kuralı
