@@ -310,6 +310,7 @@ export function GamePlayPage({
 
       {/* Question Card */}
       <QuestionCard
+        key={currentQuestion.id}
         question={currentQuestion}
         selectedIndex={selectedIdx}
         hasSubmitted={hasSubmitted}

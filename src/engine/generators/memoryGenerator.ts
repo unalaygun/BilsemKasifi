@@ -22,7 +22,7 @@ export function generateMemoryQuestion(difficulty: DifficultyLevel): Question {
   const cols = isSixCells ? 3 : 2;
   const rows = 2;
   const count = rows * cols;
-  const revealDurationMs = difficulty === 'rookie' ? 4500 : 3500;
+  const revealDurationMs = difficulty === 'rookie' ? 5500 : 4500;
 
   const chosen = pickN(MEMORY_ICONS, count);
   const targetIdx = randInt(count);

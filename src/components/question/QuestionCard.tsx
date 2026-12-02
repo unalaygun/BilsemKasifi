@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Lightbulb, Volume2, EyeOff, CheckCircle2, Compass } from 'lucide-react';
+import { Lightbulb, Volume2, Eye, EyeOff, CheckCircle2, Compass } from 'lucide-react';
 import { type Question } from '../../types/question';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
@@ -30,6 +30,7 @@ export function QuestionCard({
 }: QuestionCardProps) {
   const isMemory = Boolean(question.memorySpec);
   const [memoryHidden, setMemoryHidden] = useState<boolean>(() => !isMemory);
+  const [peekCount, setPeekCount] = useState(0);
   const [remainingMs, setRemainingMs] = useState<number>(
     () => question.memorySpec?.revealDurationMs ?? 0
   );
@@ -57,7 +58,7 @@ export function QuestionCard({
     }, 100);
 
     return () => window.clearInterval(interval);
-  }, [question]);
+  }, [question, peekCount]);
 
   const activeSvg =
     isMemory && !memoryHidden && question.memorySpec
@@ -153,6 +154,20 @@ export function QuestionCard({
           >
             <EyeOff className="w-4 h-4" />
             Hazırım, Gizle
+          </button>
+        </div>
+      )}
+
+      {/* Memory Re-peek Button (Practice Mode) */}
+      {isMemory && memoryHidden && !hasSubmitted && !examMode && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setPeekCount((c) => c + 1)}
+            className="min-h-[44px] px-4 py-2 rounded-xl bg-[#E6F9FC] border-2 border-[#00B8D9]/50 text-[#007C91] font-extrabold text-sm inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Eye className="w-4 h-4" />
+            Tekrar Bak
           </button>
         </div>
       )}

@@ -288,6 +288,7 @@ export function ExamSimulatorPage({
         </div>
 
         <QuestionCard
+          key={q.id}
           question={q}
           selectedIndex={answers[currentIdx]}
           hasSubmitted={false}
