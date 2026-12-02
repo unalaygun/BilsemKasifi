@@ -85,8 +85,8 @@ BilsemKasifi/
 - [x] Soyutlanmış `storageService` ile çoklu yerel profil (oluşturma, seçme, silme) sisteminin kurulması
 - [x] Başlangıç astronot avatar seçimi, Türkçe TTS (`tr-TR`) ve kapatılabilir Web Audio efekt servisinin yazılması
 
-### ⏳ Faz 2: Prosedürel SVG Soru Üretim Motoru (10 Kategori × 3 Zorluk)
-- [ ] Ortak soru/çözüm tip tanımları ve vektör şekil çizim kütüphanesinin (`engine/svg`) yazılması
+### 🔄 Faz 2: Prosedürel SVG Soru Üretim Motoru (10 Kategori × 3 Zorluk)
+- [x] Ortak soru/çözüm tip tanımları ve vektör şekil çizim kütüphanesinin (`engine/svg`) yazılması
 - [ ] **Matris (2×3 ve 3×3)** ve **İki Değişkenli Örüntü** üreticilerinin 3 zorlukla yazılması
 - [ ] **3B İzometrik Küp Sayma** (yerçekimine uygun, sütun etiketli çözüm SVG'li) ve **Küp Açınımı** üreticilerinin yazılması
 - [ ] **Gölge Bulma**, **Ayna Yansıması** ve **Parça-Bütün** üreticilerinin yazılması
