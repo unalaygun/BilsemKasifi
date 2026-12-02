@@ -15,6 +15,8 @@ import { type AppTab, NAV_ITEMS } from '../../types/navigation';
 import { type BeforeInstallPromptEvent } from '../../services/pwa/registerSw';
 import { SpaceBackdrop } from '../theme/SpaceBackdrop';
 import { AudioControls, type AudioSettings } from '../theme/AudioControls';
+import { AstronautAvatar } from '../avatar/AstronautAvatar';
+import { type AvatarConfig } from '../../types/profile';
 
 interface AppShellProps {
   activeTab: AppTab;
@@ -23,6 +25,7 @@ interface AppShellProps {
   onToggleSfx: () => void;
   onToggleNarration: () => void;
   explorerName?: string;
+  explorerAvatar?: AvatarConfig;
   stars?: number;
   coins?: number;
   onOpenProfiles?: () => void;
@@ -44,6 +47,13 @@ export function AppShell({
   onToggleSfx,
   onToggleNarration,
   explorerName = 'Minik Kaşif',
+  explorerAvatar = {
+    baseId: 'astronaut-cyan',
+    helmetId: 'helmet-classic',
+    suitId: 'suit-classic',
+    vehicleId: 'rocket-starter',
+    companionId: null,
+  },
   stars = 0,
   coins = 0,
   onOpenProfiles,
@@ -137,8 +147,9 @@ export function AppShell({
                 type="button"
                 onClick={onOpenProfiles}
                 aria-label="Kaşif Değiştir"
-                className="min-h-[44px] px-2.5 py-1 rounded-xl hover:bg-[#1E2C5E] border border-transparent hover:border-[#283566] flex items-center gap-2 text-left min-w-0 cursor-pointer transition"
+                className="min-h-[44px] px-2 py-1 rounded-xl hover:bg-[#1E2C5E] border border-transparent hover:border-[#283566] flex items-center gap-2 text-left min-w-0 cursor-pointer transition"
               >
+                <AstronautAvatar avatar={explorerAvatar} name={explorerName} size="sm" />
                 <div className="min-w-0">
                   <p className="text-sm sm:text-base font-black text-[#F4F7FF] truncate">
                     {explorerName}

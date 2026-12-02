@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Rocket, ShieldCheck, Smartphone, Tablet, Monitor } from 'lucide-react';
+import { Rocket, ShieldCheck, Smartphone, Tablet, Monitor, Volume2 } from 'lucide-react';
 import { AppShell } from './components/layout/AppShell';
 import { CaptainPiko } from './components/theme/CaptainPiko';
 import { SpaceBackdrop } from './components/theme/SpaceBackdrop';
 import { type AudioSettings } from './components/theme/AudioControls';
 import { ProfileSelectPage } from './pages/ProfileSelectPage';
 import { storageService } from './services/storage/storageService';
+import { playSfx, speakTurkish } from './services/audio/audioService';
 import { type AppTab, NAV_ITEMS } from './types/navigation';
 import { type AvatarBaseId, type StorageSnapshot } from './types/profile';
 
@@ -25,12 +26,14 @@ export function App() {
 
   const handleCreateProfile = (name: string, avatarBaseId: AvatarBaseId) => {
     storageService.createProfile({ name, avatarBaseId });
+    playSfx('success', snapshot.preferences.sfxEnabled);
     refreshSnapshot();
     setIsPickingProfile(false);
   };
 
   const handleSelectProfile = (profileId: string) => {
     storageService.selectProfile(profileId);
+    playSfx('click', snapshot.preferences.sfxEnabled);
     refreshSnapshot();
     setIsPickingProfile(false);
   };
@@ -46,6 +49,11 @@ export function App() {
   const updateAudioSettings = (next: AudioSettings) => {
     storageService.savePreferences(next);
     refreshSnapshot();
+  };
+
+  const handleTabChange = (tab: AppTab) => {
+    playSfx('click', snapshot.preferences.sfxEnabled);
+    setActiveTab(tab);
   };
 
   if (isPickingProfile || !activeProfile) {
@@ -67,11 +75,12 @@ export function App() {
   }
 
   const currentNav = NAV_ITEMS.find((item) => item.id === activeTab) ?? NAV_ITEMS[0];
+  const welcomeMessage = `Merhaba ${activeProfile.name}! Yıldız yakıtını toplamak için gezegenleri tek tek keşfetmeye hazır mısın?`;
 
   return (
     <AppShell
       activeTab={activeTab}
-      onTabChange={setActiveTab}
+      onTabChange={handleTabChange}
       audioSettings={snapshot.preferences}
       onToggleSfx={() =>
         updateAudioSettings({
@@ -86,6 +95,7 @@ export function App() {
         })
       }
       explorerName={activeProfile.name}
+      explorerAvatar={activeProfile.avatar}
       stars={activeProfile.stars}
       coins={activeProfile.coins}
       onOpenProfiles={() => setIsPickingProfile(true)}
@@ -113,10 +123,7 @@ export function App() {
             </p>
           </div>
 
-          <CaptainPiko
-            mood="happy"
-            message={`Merhaba ${activeProfile.name}! Yıldız yakıtını toplamak için gezegenleri tek tek keşfetmeye hazır mısın?`}
-          />
+          <CaptainPiko mood="happy" message={welcomeMessage} />
         </section>
 
         <section
@@ -133,11 +140,24 @@ export function App() {
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
             <button
               type="button"
-              onClick={() => setActiveTab('exam')}
+              onClick={() => handleTabChange('exam')}
               className="touch-target btn-3d inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-[#FFB800] hover:bg-[#F59E0B] text-[#1A2238] text-lg font-extrabold cursor-pointer"
             >
               <Rocket className="w-5 h-5" />
               Görevi Başlat
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                playSfx('success', snapshot.preferences.sfxEnabled);
+                speakTurkish(welcomeMessage, {
+                  enabled: snapshot.preferences.narrationEnabled,
+                });
+              }}
+              className="touch-target inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl border-2 border-[#D8E2F3] bg-white hover:border-[#00B8D9] text-[#1A2238] text-base font-extrabold cursor-pointer"
+            >
+              <Volume2 className="w-5 h-5 text-[#00B8D9]" />
+              Kaptan Piko’yu Dinle
             </button>
           </div>
         </section>

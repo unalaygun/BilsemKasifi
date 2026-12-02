@@ -78,12 +78,12 @@ BilsemKasifi/
 > 1. Her madde tamamlandıktan sonra ilgili birim/derleme/arayüz testleri mutlaka çalıştırılır ve tüm testler geçene kadar geliştirme sürdürülür.  
 > 2. Testler başarılı olduğunda `[x]` ile işaretlenir ve bir sonraki maddeye geçmek için kullanıcı onayı beklenir.
 
-### 🔄 Faz 1: Proje İskeleti, Uzay Teması & Çekirdek Altyapı
+### ✅ Faz 1: Proje İskeleti, Uzay Teması & Çekirdek Altyapı
 - [x] React + TypeScript + Vite + Tailwind CSS kurulumunun yapılması
 - [x] PWA temel yapılandırması ve dokunmatik öncelikli (`tablet / telefon / masaüstü`) responsive düzen kabuğunun oluşturulması
 - [x] *Uzay Kaşifleri* görsel temasının (yıldızlı uzay arka planı, navigasyon, ses kontrolü) tasarlanması
 - [x] Soyutlanmış `storageService` ile çoklu yerel profil (oluşturma, seçme, silme) sisteminin kurulması
-- [ ] Başlangıç astronot avatar seçimi, Türkçe TTS (`tr-TR`) ve kapatılabilir Web Audio efekt servisinin yazılması
+- [x] Başlangıç astronot avatar seçimi, Türkçe TTS (`tr-TR`) ve kapatılabilir Web Audio efekt servisinin yazılması
 
 ### ⏳ Faz 2: Prosedürel SVG Soru Üretim Motoru (10 Kategori × 3 Zorluk)
 - [ ] Ortak soru/çözüm tip tanımları ve vektör şekil çizim kütüphanesinin (`engine/svg`) yazılması

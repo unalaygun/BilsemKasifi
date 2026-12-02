@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { Rocket, UserPlus, Trash2, Check, Star, ArrowLeft } from 'lucide-react';
 import { type AvatarBaseId, type ExplorerProfile } from '../types/profile';
 import { CaptainPiko } from '../components/theme/CaptainPiko';
+import { AstronautAvatar, AVATAR_PALETTES } from '../components/avatar/AstronautAvatar';
 
 const AVATAR_STYLES: Array<{
   id: AvatarBaseId;
@@ -89,8 +90,6 @@ export function ProfileSelectPage({
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               {profiles.map((profile) => {
-                const style =
-                  AVATAR_STYLES.find((s) => s.id === profile.avatar.baseId) ?? AVATAR_STYLES[0];
                 const isActive = profile.id === activeProfileId;
                 const isConfirming = confirmDeleteId === profile.id;
 
@@ -105,12 +104,7 @@ export function ProfileSelectPage({
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3 min-w-0">
-                        <div
-                          className="w-12 h-12 rounded-2xl flex items-center justify-center text-[#1A2238] font-black text-xl shrink-0"
-                          style={{ backgroundColor: style.bg }}
-                        >
-                          {profile.name.slice(0, 1).toUpperCase()}
-                        </div>
+                        <AstronautAvatar avatar={profile.avatar} name={profile.name} size="md" />
                         <div className="min-w-0">
                           <p className="text-lg font-black text-[#F4F7FF] truncate">
                             {profile.name}
@@ -173,9 +167,26 @@ export function ProfileSelectPage({
       {/* Create New Profile Card (Bright clear input area) */}
       <section className="rounded-3xl bg-[#FAFBFD] text-[#1A2238] border-2 border-[#D8E2F3] p-5 sm:p-7 shadow-lg">
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="flex items-center gap-2 text-base font-extrabold text-[#00B8D9]">
-            <UserPlus className="w-5 h-5" />
-            <span>Yeni Kaşif Oluştur</span>
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="flex items-center gap-2 text-base font-extrabold text-[#00B8D9]">
+              <UserPlus className="w-5 h-5" />
+              <span>Yeni Kaşif Oluştur</span>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <AstronautAvatar
+                avatar={{
+                  baseId: selectedBase,
+                  helmetId: 'helmet-classic',
+                  suitId: 'suit-classic',
+                  companionId: null,
+                }}
+                name={name.trim() || 'Yeni Kaşif'}
+                size="md"
+              />
+              <span className="text-xs font-extrabold text-[#475569]">
+                {AVATAR_PALETTES[selectedBase].label}
+              </span>
+            </div>
           </div>
 
           <div className="space-y-2">
