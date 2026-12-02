@@ -1,4 +1,4 @@
-import { Lock, Play, Star, Flame, CalendarCheck, Brain, Zap } from 'lucide-react';
+import { Lock, Play, Star, Flame, CalendarCheck, Brain, Zap, Swords } from 'lucide-react';
 import {
   ALL_CATEGORIES,
   type CategoryProgress,
@@ -26,6 +26,7 @@ interface GalaxyMapPageProps {
   onStartMission: (category: QuestionCategory, difficulty: DifficultyLevel) => void;
   onStartSmartTraining?: () => void;
   onStartSpeedArena?: () => void;
+  onStartDuel?: () => void;
 }
 
 function PlanetBadge({ color, index }: { color: string; index: number }) {
@@ -63,6 +64,7 @@ export function GalaxyMapPage({
   onStartMission,
   onStartSmartTraining,
   onStartSpeedArena,
+  onStartDuel,
 }: GalaxyMapPageProps) {
   const totalStars = getGalaxyTotalStars(progress);
   const maxStars = ALL_CATEGORIES.length * 9;
@@ -214,6 +216,33 @@ export function GalaxyMapPage({
           >
             <Zap className="w-4 h-4" />
             Hız Arenasına Gir
+          </button>
+        </section>
+      )}
+
+      {/* 1v1 Friendly Space Duel */}
+      {onStartDuel && (
+        <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#EC4899]/60 p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#EC4899]/20 border border-[#EC4899] text-[#F9A8D4] flex items-center justify-center shrink-0">
+              <Swords className="w-6 h-6" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-black text-[#F4F7FF]">
+                1v1 Dostça Uzay Düellosu
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-[#C7D2FE]">
+                Kozmik Ada ile 5 soruluk eğlenceli zeka yarışına çık!
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onStartDuel}
+            className="touch-target btn-3d px-5 py-2.5 rounded-2xl bg-[#EC4899] text-white font-black text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer shrink-0"
+          >
+            <Swords className="w-4 h-4" />
+            Düelloya Başla
           </button>
         </section>
       )}

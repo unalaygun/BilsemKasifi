@@ -1,14 +1,17 @@
-import { Trophy, Award, Star, Lock } from 'lucide-react';
+import { useState } from 'react';
+import { Trophy, Award, Star, Lock, FileBadge } from 'lucide-react';
 import { type ExplorerProfile } from '../types/profile';
 import { BADGE_CATALOG } from '../gamification/badges';
 import { buildWeeklyLeague, LEAGUE_META } from '../gamification/league';
 import { CaptainPiko } from '../components/theme/CaptainPiko';
+import { CertificateModal } from '../components/modals/CertificateModal';
 
 interface LeagueBadgesPageProps {
   profile: ExplorerProfile;
 }
 
 export function LeagueBadgesPage({ profile }: LeagueBadgesPageProps) {
+  const [showCert, setShowCert] = useState(false);
   const { tier, entries } = buildWeeklyLeague(profile.name, profile.stars);
   const leagueInfo = LEAGUE_META[tier];
   const unlockedCount = profile.badges.length;
@@ -34,6 +37,15 @@ export function LeagueBadgesPage({ profile }: LeagueBadgesPageProps) {
               </h1>
             </div>
           </div>
+
+          <button
+            type="button"
+            onClick={() => setShowCert(true)}
+            className="touch-target btn-3d px-4 py-2.5 rounded-2xl bg-[#FFB800] text-[#1A2238] text-sm font-black inline-flex items-center gap-2 cursor-pointer"
+          >
+            <FileBadge className="w-4 h-4" />
+            Başarı Belgesi Oluştur
+          </button>
         </div>
 
         <CaptainPiko
@@ -105,6 +117,10 @@ export function LeagueBadgesPage({ profile }: LeagueBadgesPageProps) {
           })}
         </div>
       </section>
+
+      {showCert && (
+        <CertificateModal profile={profile} onClose={() => setShowCert(false)} />
+      )}
     </div>
   );
 }

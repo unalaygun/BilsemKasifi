@@ -10,6 +10,7 @@ import { LeagueBadgesPage } from './pages/LeagueBadgesPage';
 import { ExamSimulatorPage } from './pages/ExamSimulatorPage';
 import { ParentReportPage } from './pages/ParentReportPage';
 import { SpeedArenaPage } from './pages/SpeedArenaPage';
+import { DuelPage } from './pages/DuelPage';
 import { ChestOpenModal } from './components/modals/ChestOpenModal';
 import { applyDailyActivity } from './gamification/dailyTasks';
 import { generateSmartTrainingSet } from './gamification/smartPractice';
@@ -43,6 +44,7 @@ export function App() {
   } | null>(null);
   const [openedChestReward, setOpenedChestReward] = useState<ChestReward | null>(null);
   const [inSpeedArena, setInSpeedArena] = useState(false);
+  const [inDuel, setInDuel] = useState(false);
 
   const activeProfile =
     snapshot.profiles.find((p) => p.id === snapshot.activeProfileId) ?? null;
@@ -82,6 +84,7 @@ export function App() {
     playSfx('click', snapshot.preferences.sfxEnabled);
     setSelectedMission(null);
     setInSpeedArena(false);
+    setInDuel(false);
     setActiveTab(tab);
   };
 
@@ -267,6 +270,20 @@ export function App() {
             }}
             onExit={() => setInSpeedArena(false)}
           />
+        ) : inDuel ? (
+          <DuelPage
+            explorerName={activeProfile.name}
+            audioSettings={snapshot.preferences}
+            onFinish={(pts, cns) => {
+              storageService.updateProfile(activeProfile.id, (prev) => ({
+                ...prev,
+                stars: prev.stars + pts,
+                coins: prev.coins + cns,
+              }));
+              refreshSnapshot();
+            }}
+            onExit={() => setInDuel(false)}
+          />
         ) : selectedMission ? (
           <GamePlayPage
             category={selectedMission.category}
@@ -301,6 +318,10 @@ export function App() {
             onStartSpeedArena={() => {
               playSfx('click', snapshot.preferences.sfxEnabled);
               setInSpeedArena(true);
+            }}
+            onStartDuel={() => {
+              playSfx('click', snapshot.preferences.sfxEnabled);
+              setInDuel(true);
             }}
           />
         )
