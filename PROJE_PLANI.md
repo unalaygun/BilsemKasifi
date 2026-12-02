@@ -115,6 +115,6 @@ BilsemKasifi/
 ### 🔄 Faz 6: İleri BİLSEM Modülleri & Pedagojik Zenginleştirme
 - [x] **Zayıf Gezegen Akıllı Tekrar Modu:** Öğrencinin en düşük başarı oranına sahip alanlarından otomatik karma antrenman üretimi
 - [x] **Kağıt Katlama & Kesme Soru Üreticisi:** Prosedürel SVG katlama/kesme soruları ve çözüm anlatımı
-- [ ] **Meteor Yağmuru (60 Sn Hız & Dikkat Arenası):** Görsel tarama hızı ve odaklanma mini oyunu
+- [x] **Meteor Yağmuru (60 Sn Hız & Dikkat Arenası):** Görsel tarama hızı ve odaklanma mini oyunu
 - [ ] **1v1 Dostça Uzay Düellosu:** Sanal kaşife karşı 5 soruluk heyecanlı düello modu
 - [ ] **İsimli Başarı Sertifikası:** Kaşifin adı, avatarı ve rozetleriyle yazdırılabilir/indirilebilir belge

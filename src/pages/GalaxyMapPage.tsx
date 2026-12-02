@@ -1,4 +1,4 @@
-import { Lock, Play, Star, Flame, CalendarCheck, Brain } from 'lucide-react';
+import { Lock, Play, Star, Flame, CalendarCheck, Brain, Zap } from 'lucide-react';
 import {
   ALL_CATEGORIES,
   type CategoryProgress,
@@ -25,6 +25,7 @@ interface GalaxyMapPageProps {
   dailyTasksCompleted?: number;
   onStartMission: (category: QuestionCategory, difficulty: DifficultyLevel) => void;
   onStartSmartTraining?: () => void;
+  onStartSpeedArena?: () => void;
 }
 
 function PlanetBadge({ color, index }: { color: string; index: number }) {
@@ -61,6 +62,7 @@ export function GalaxyMapPage({
   dailyTasksCompleted = 0,
   onStartMission,
   onStartSmartTraining,
+  onStartSpeedArena,
 }: GalaxyMapPageProps) {
   const totalStars = getGalaxyTotalStars(progress);
   const maxStars = ALL_CATEGORIES.length * 9;
@@ -185,6 +187,33 @@ export function GalaxyMapPage({
           >
             <Play className="w-4 h-4 fill-current" />
             Özel Antrenmana Başla
+          </button>
+        </section>
+      )}
+
+      {/* Speed & Attention Arena */}
+      {onStartSpeedArena && (
+        <section className="rounded-3xl bg-[#162044]/95 border-2 border-[#FFB800]/60 p-5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#FFB800]/20 border border-[#FFB800] text-[#FFB800] flex items-center justify-center shrink-0">
+              <Zap className="w-6 h-6" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-base sm:text-lg font-black text-[#F4F7FF]">
+                Meteor Yağmuru (60 Sn Hız &amp; Dikkat)
+              </h2>
+              <p className="text-xs sm:text-sm font-bold text-[#C7D2FE]">
+                Farklı olan şekli hızla yakala, görsel tarama hızını artır!
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={onStartSpeedArena}
+            className="touch-target btn-3d px-5 py-2.5 rounded-2xl bg-[#FFB800] text-[#1A2238] font-black text-sm sm:text-base inline-flex items-center gap-2 cursor-pointer shrink-0"
+          >
+            <Zap className="w-4 h-4" />
+            Hız Arenasına Gir
           </button>
         </section>
       )}

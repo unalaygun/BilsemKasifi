@@ -9,6 +9,7 @@ import { WorkshopPage } from './pages/WorkshopPage';
 import { LeagueBadgesPage } from './pages/LeagueBadgesPage';
 import { ExamSimulatorPage } from './pages/ExamSimulatorPage';
 import { ParentReportPage } from './pages/ParentReportPage';
+import { SpeedArenaPage } from './pages/SpeedArenaPage';
 import { ChestOpenModal } from './components/modals/ChestOpenModal';
 import { applyDailyActivity } from './gamification/dailyTasks';
 import { generateSmartTrainingSet } from './gamification/smartPractice';
@@ -41,6 +42,7 @@ export function App() {
     customTitle?: string;
   } | null>(null);
   const [openedChestReward, setOpenedChestReward] = useState<ChestReward | null>(null);
+  const [inSpeedArena, setInSpeedArena] = useState(false);
 
   const activeProfile =
     snapshot.profiles.find((p) => p.id === snapshot.activeProfileId) ?? null;
@@ -79,6 +81,7 @@ export function App() {
   const handleTabChange = (tab: AppTab) => {
     playSfx('click', snapshot.preferences.sfxEnabled);
     setSelectedMission(null);
+    setInSpeedArena(false);
     setActiveTab(tab);
   };
 
@@ -251,7 +254,20 @@ export function App() {
       onOpenProfiles={() => setIsPickingProfile(true)}
     >
       {activeTab === 'galaxy' ? (
-        selectedMission ? (
+        inSpeedArena ? (
+          <SpeedArenaPage
+            audioSettings={snapshot.preferences}
+            onFinish={(pts, cns) => {
+              storageService.updateProfile(activeProfile.id, (prev) => ({
+                ...prev,
+                stars: prev.stars + pts,
+                coins: prev.coins + cns,
+              }));
+              refreshSnapshot();
+            }}
+            onExit={() => setInSpeedArena(false)}
+          />
+        ) : selectedMission ? (
           <GamePlayPage
             category={selectedMission.category}
             difficulty={selectedMission.difficulty}
@@ -281,6 +297,10 @@ export function App() {
                 customQuestions: smartQs,
                 customTitle: 'Özel Antrenman (Zayıf Alanlar)',
               });
+            }}
+            onStartSpeedArena={() => {
+              playSfx('click', snapshot.preferences.sfxEnabled);
+              setInSpeedArena(true);
             }}
           />
         )
