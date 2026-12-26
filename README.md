@@ -35,9 +35,9 @@ npm test
 npm run build
 ```
 
-## ☁️ Vercel ile Yayınlama
+## ☁️ Cloudflare Pages ile Yayınlama
 
 Proje tamamen statik çıktı (`dist/`) üreten sunucusuz bir React + Vite + PWA uygulamasıdır:
-1. Repoyu GitHub'dan Vercel'e **Import Project** ile bağlayın.
-2. Build komutu `npm run build`, çıkış klasörü `dist` olarak otomatik algılanır.
-3. `vercel.json` içindeki SPA yönlendirmesi ile tek tıkla HTTPS üzerinden yayınlanır.
+1. Cloudflare Dashboard'dan **Workers & Pages → Create → Pages → Connect to Git** ile `BilsemKasifi` reposunu bağlayın.
+2. Build komutu `npm run build`, çıkış klasörü `dist` olarak ayarlayın.
+3. `public/_redirects` ile SPA yönlendirmesi sağlanır ve ücretsiz HTTPS + sınırsız bant genişliği ile yayınlanır.
