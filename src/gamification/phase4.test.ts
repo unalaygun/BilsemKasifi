@@ -9,6 +9,7 @@ function makeTestProfile(overrides: Partial<ExplorerProfile> = {}): ExplorerProf
   return {
     id: 'p1',
     name: 'Elif',
+    gradeLevel: 2,
     createdAt: '2026-12-01T00:00:00.000Z',
     updatedAt: '2026-12-01T00:00:00.000Z',
     avatar: {

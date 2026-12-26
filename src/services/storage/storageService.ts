@@ -4,6 +4,7 @@ import {
   type AvatarBaseId,
   type CategoryProgress,
   type ExplorerProfile,
+  type GradeLevel,
   type QuestionCategory,
   type StorageSnapshot,
 } from '../../types/profile';
@@ -93,6 +94,7 @@ function normalizeProfile(raw: Partial<ExplorerProfile>): ExplorerProfile {
   return {
     id: raw.id || generateId(),
     name: (raw.name || 'Kaşif').trim().slice(0, 24) || 'Kaşif',
+    gradeLevel: raw.gradeLevel === 1 || raw.gradeLevel === 2 || raw.gradeLevel === 3 ? raw.gradeLevel : 2,
     createdAt: raw.createdAt || now,
     updatedAt: raw.updatedAt || now,
     avatar: {
@@ -121,6 +123,7 @@ function normalizeProfile(raw: Partial<ExplorerProfile>): ExplorerProfile {
 export interface CreateProfileInput {
   name: string;
   avatarBaseId?: AvatarBaseId;
+  gradeLevel?: GradeLevel;
 }
 
 export function createStorageService(adapter: StorageAdapter = getDefaultAdapter()) {
@@ -180,6 +183,7 @@ export function createStorageService(adapter: StorageAdapter = getDefaultAdapter
     const profile = normalizeProfile({
       id: generateId(),
       name: cleanName,
+      gradeLevel: input.gradeLevel ?? 2,
       avatar: {
         baseId: input.avatarBaseId ?? 'astronaut-cyan',
         helmetId: 'helmet-classic',

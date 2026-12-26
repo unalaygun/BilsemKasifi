@@ -124,3 +124,8 @@ BilsemKasifi/
 - [x] **Küplerle Desen Kurma (Blok Tasarımı):** 2×2 ve 3×3 hedef deseni dokunarak 90° döndürülen bloklarla inşa etme
 - [x] **Olay Sıralama (Mantıksal Zaman Akışı):** Karışık sahne kartlarını mantıklı sıraya dizme ve sesli anlatım
 - [x] **Sözel Muhakeme & 2. Aşama Üssü Entegrasyonu:** Kavram benzerliği/yargılama kartları ve ana haritaya bağlama
+
+### ✅ Faz 8: Çoklu Sınıf Desteği (1., 2. ve 3. Sınıf)
+- [x] `ExplorerProfile` & `storageService` içine `gradeLevel` (`1 | 2 | 3`) eklenmesi ve `ProfileSelectPage`'de sınıf seçimi
+- [x] Soru motorunun `gradeLevel` parametresine göre 1., 2. ve 3. sınıf seviyelerini üretmesi
+- [x] Sınav Simülatörü, Sertifika, Veli Raporu ve HUD metinlerinin seçilen sınıfa göre dinamik güncellenmesi

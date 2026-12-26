@@ -8,7 +8,12 @@ import {
   Sparkles,
   CheckCircle2,
 } from 'lucide-react';
-import { ALL_CATEGORIES, type ExamRecord, type QuestionCategory } from '../types/profile';
+import {
+  ALL_CATEGORIES,
+  type ExamRecord,
+  type GradeLevel,
+  type QuestionCategory,
+} from '../types/profile';
 import { CATEGORY_META, type Question } from '../types/question';
 import { type AudioSettings } from '../components/theme/AudioControls';
 import { QuestionCard } from '../components/question/QuestionCard';
@@ -22,6 +27,7 @@ import { playSfx, speakTurkish, stopSpeaking } from '../services/audio/audioServ
 
 interface ExamSimulatorPageProps {
   explorerName: string;
+  gradeLevel?: GradeLevel;
   audioSettings: AudioSettings;
   onSaveExamRecord: (record: ExamRecord) => void;
   onPracticeCategory: (category: QuestionCategory) => void;
@@ -33,6 +39,7 @@ const SECONDS_PER_QUESTION = 45;
 
 export function ExamSimulatorPage({
   explorerName,
+  gradeLevel = 2,
   audioSettings,
   onSaveExamRecord,
   onPracticeCategory,
@@ -84,7 +91,7 @@ export function ExamSimulatorPage({
 
   const startRealExam = () => {
     stopSpeaking();
-    const qs = generateExamQuestions(perCategoryCount);
+    const qs = generateExamQuestions(perCategoryCount, gradeLevel);
     setQuestions(qs);
     setAnswers(Array(qs.length).fill(null) as Array<number | null>);
     setCurrentIdx(0);
@@ -148,7 +155,7 @@ export function ExamSimulatorPage({
             </div>
             <div>
               <p className="text-xs font-extrabold uppercase tracking-wider text-[#67E8F9]">
-                MEB 2. Sınıf Ön Değerlendirme Provası
+                MEB {gradeLevel}. Sınıf Ön Değerlendirme Provası
               </p>
               <h1 className="text-2xl sm:text-3xl font-black text-[#F4F7FF]">
                 Tablet Sınav Simülatörü

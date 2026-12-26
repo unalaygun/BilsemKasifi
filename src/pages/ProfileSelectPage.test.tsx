@@ -8,6 +8,7 @@ function makeProfile(id: string, name: string): ExplorerProfile {
   return {
     id,
     name,
+    gradeLevel: 2,
     createdAt: '2026-12-02T00:00:00.000Z',
     updatedAt: '2026-12-02T00:00:00.000Z',
     avatar: {
@@ -49,9 +50,10 @@ describe('ProfileSelectPage Çoklu Profil Ekranı', () => {
     expect(onCreate).not.toHaveBeenCalled();
 
     fireEvent.change(screen.getByLabelText(/Kaşifin Adı/i), { target: { value: 'Zeynep' } });
+    fireEvent.click(screen.getByRole('button', { name: '3. Sınıf' }));
     fireEvent.click(screen.getByRole('button', { name: /Yıldız Sarısı/i }));
     fireEvent.click(screen.getByRole('button', { name: /Uzaya Katıl/i }));
-    expect(onCreate).toHaveBeenCalledWith('Zeynep', 'astronaut-gold');
+    expect(onCreate).toHaveBeenCalledWith('Zeynep', 'astronaut-gold', 3);
   });
 
   it('mevcut profili seçer ve 2 adımlı silme onayı kullanır', () => {

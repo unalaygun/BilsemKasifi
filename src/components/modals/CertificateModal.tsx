@@ -37,7 +37,7 @@ export function CertificateModal({ profile, onClose }: CertificateModalProps) {
         <div className="space-y-1.5">
           <h2 className="text-2xl sm:text-3xl font-black text-[#1A2238]">{profile.name}</h2>
           <p className="text-sm sm:text-base font-bold text-[#475569]">
-            2. Sınıf Uzay Zeka Macerasında gösterdiği üstün dikkat ve mantık başarısı nedeniyle bu belgeyi almaya hak kazanmıştır.
+            {profile.gradeLevel}. Sınıf Uzay Zeka Macerasında gösterdiği üstün dikkat ve mantık başarısı nedeniyle bu belgeyi almaya hak kazanmıştır.
           </p>
         </div>
 

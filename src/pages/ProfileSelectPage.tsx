@@ -1,6 +1,6 @@
 import { type FormEvent, useState } from 'react';
 import { Rocket, UserPlus, Trash2, Check, Star, ArrowLeft } from 'lucide-react';
-import { type AvatarBaseId, type ExplorerProfile } from '../types/profile';
+import { type AvatarBaseId, type ExplorerProfile, type GradeLevel } from '../types/profile';
 import { CaptainPiko } from '../components/theme/CaptainPiko';
 import { AstronautAvatar, AVATAR_PALETTES } from '../components/avatar/AstronautAvatar';
 
@@ -20,7 +20,7 @@ interface ProfileSelectPageProps {
   profiles: ExplorerProfile[];
   activeProfileId: string | null;
   onSelectProfile: (profileId: string) => void;
-  onCreateProfile: (name: string, avatarBaseId: AvatarBaseId) => void;
+  onCreateProfile: (name: string, avatarBaseId: AvatarBaseId, gradeLevel?: GradeLevel) => void;
   onDeleteProfile: (profileId: string) => void;
   onCancel?: () => void;
 }
@@ -35,6 +35,7 @@ export function ProfileSelectPage({
 }: ProfileSelectPageProps) {
   const [name, setName] = useState('');
   const [selectedBase, setSelectedBase] = useState<AvatarBaseId>('astronaut-cyan');
+  const [selectedGrade, setSelectedGrade] = useState<GradeLevel>(2);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
@@ -46,7 +47,7 @@ export function ProfileSelectPage({
       return;
     }
     setErrorMsg(null);
-    onCreateProfile(trimmed, selectedBase);
+    onCreateProfile(trimmed, selectedBase, selectedGrade);
     setName('');
   };
 
@@ -108,6 +109,9 @@ export function ProfileSelectPage({
                         <div className="min-w-0">
                           <p className="text-lg font-black text-[#F4F7FF] truncate">
                             {profile.name}
+                          </p>
+                          <p className="text-xs font-extrabold text-[#67E8F9]">
+                            {profile.gradeLevel}. Sınıf
                           </p>
                           <p className="text-xs font-bold text-[#FFB800] inline-flex items-center gap-1 tabular-nums">
                             <Star className="w-3.5 h-3.5 fill-current" />
@@ -210,6 +214,30 @@ export function ProfileSelectPage({
                 {errorMsg}
               </p>
             )}
+          </div>
+
+          <div className="space-y-2">
+            <span className="block text-base font-extrabold">Sınıfını Seç</span>
+            <div className="grid grid-cols-3 gap-2.5">
+              {([1, 2, 3] as GradeLevel[]).map((g) => {
+                const active = selectedGrade === g;
+                return (
+                  <button
+                    key={g}
+                    type="button"
+                    onClick={() => setSelectedGrade(g)}
+                    aria-pressed={active}
+                    className={`touch-target rounded-2xl border-2 px-3 py-2.5 font-extrabold text-sm sm:text-base cursor-pointer transition ${
+                      active
+                        ? 'border-[#00B8D9] bg-[#E6F9FC] text-[#1A2238]'
+                        : 'border-[#D8E2F3] bg-white hover:border-[#94A3B8] text-[#1A2238]'
+                    }`}
+                  >
+                    {g}. Sınıf
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           <div className="space-y-2">

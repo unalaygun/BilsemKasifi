@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Satranç Motoru (7 Derinlik)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="top-header">
+      <h1>Satranç Motoru <span class="badge">7 Derinlik</span></h1>
+      <div class="eval-wrapper">
+        <div class="eval-labels">
+          <span class="eval-side">Beyaz</span>
+          <span id="eval-text" class="eval-score">0.00</span>
+          <span class="eval-side">Siyah</span>
+        </div>
+        <div class="eval-bar-track">
+          <div id="eval-bar-fill" class="eval-bar-fill" style="width: 50%"></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="board-section">
+        <div id="board" class="chessboard"></div>
+        <div id="status-bar" class="status-bar">Sıra: Beyaz</div>
+      </section>
+
+      <aside class="control-panel">
+        <div class="panel-card">
+          <h2>Oyun Modu</h2>
+          <div class="mode-buttons">
+            <button id="btn-human-ai" class="btn active">İnsan vs Motor</button>
+            <button id="btn-ai-ai" class="btn">Kendisiyle Oyna</button>
+          </div>
+          <div id="ai-ai-controls" class="ai-controls hidden">
+            <button id="btn-toggle-play" class="btn primary">Başlat</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Kontroller</h2>
+          <div class="action-grid">
+            <button id="btn-new-game" class="btn">Yeni Oyun</button>
+            <button id="btn-flip" class="btn">Tahtayı Çevir</button>
+            <button id="btn-undo" class="btn">Geri Al</button>
+          </div>
+          <div class="depth-row">
+            <label for="depth-select">Arama Derinliği:</label>
+            <select id="depth-select">
+              <option value="3">3 Hamle (Hızlı)</option>
+              <option value="5">5 Hamle (Orta)</option>
+              <option value="7" selected>7 Hamle (Güçlü)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h2>Motor Bilgisi</h2>
+          <div class="stats-grid">
+            <div><span>Derinlik:</span> <strong id="stat-depth">-</strong></div>
+            <div><span>Düğüm:</span> <strong id="stat-nodes">-</strong></div>
+            <div><span>Süre:</span> <strong id="stat-time">-</strong></div>
+          </div>
+        </div>
+
+        <div class="panel-card history-card">
+          <h2>Hamle Geçmişi</h2>
+          <div id="move-history" class="move-history"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

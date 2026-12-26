@@ -26,6 +26,7 @@ export const ALL_CATEGORIES: QuestionCategory[] = [
 ];
 
 export type DifficultyLevel = 'rookie' | 'explorer' | 'captain';
+export type GradeLevel = 1 | 2 | 3;
 
 export type AvatarBaseId =
   | 'astronaut-cyan'
@@ -63,6 +64,7 @@ export interface ExamRecord {
 export interface ExplorerProfile {
   id: string;
   name: string;
+  gradeLevel: GradeLevel;
   createdAt: string;
   updatedAt: string;
   avatar: AvatarConfig;

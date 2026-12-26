@@ -27,6 +27,7 @@ import {
   type ChestTier,
   type DifficultyLevel,
   type ExamRecord,
+  type GradeLevel,
   type QuestionCategory,
   type StorageSnapshot,
 } from './types/profile';
@@ -55,8 +56,12 @@ export function App() {
     setSnapshot(storageService.loadSnapshot());
   };
 
-  const handleCreateProfile = (name: string, avatarBaseId: AvatarBaseId) => {
-    storageService.createProfile({ name, avatarBaseId });
+  const handleCreateProfile = (
+    name: string,
+    avatarBaseId: AvatarBaseId,
+    gradeLevel: GradeLevel = 2
+  ) => {
+    storageService.createProfile({ name, avatarBaseId, gradeLevel });
     playSfx('success', snapshot.preferences.sfxEnabled);
     refreshSnapshot();
     setIsPickingProfile(false);
@@ -304,6 +309,7 @@ export function App() {
           <GamePlayPage
             category={selectedMission.category}
             difficulty={selectedMission.difficulty}
+            gradeLevel={activeProfile.gradeLevel}
             audioSettings={snapshot.preferences}
             customQuestions={selectedMission.customQuestions}
             customTitle={selectedMission.customTitle}
@@ -357,6 +363,7 @@ export function App() {
       ) : activeTab === 'exam' ? (
         <ExamSimulatorPage
           explorerName={activeProfile.name}
+          gradeLevel={activeProfile.gradeLevel}
           audioSettings={snapshot.preferences}
           onSaveExamRecord={handleSaveExamRecord}
           onPracticeCategory={(cat) => {

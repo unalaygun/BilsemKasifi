@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Flame, Star, Coins, RotateCcw, BookOpen } from 'lucide-react';
 import {
   type DifficultyLevel,
+  type GradeLevel,
   type QuestionCategory,
 } from '../types/profile';
 import { CATEGORY_META, type Question } from '../types/question';
@@ -31,6 +32,7 @@ export interface MissionResult {
 interface GamePlayPageProps {
   category: QuestionCategory;
   difficulty: DifficultyLevel;
+  gradeLevel?: GradeLevel;
   audioSettings: AudioSettings;
   questionCount?: number;
   customQuestions?: Question[];
@@ -42,6 +44,7 @@ interface GamePlayPageProps {
 export function GamePlayPage({
   category,
   difficulty,
+  gradeLevel = 2,
   audioSettings,
   questionCount = 5,
   customQuestions,
@@ -54,9 +57,9 @@ export function GamePlayPage({
     () =>
       customQuestions && customQuestions.length > 0
         ? customQuestions
-        : generateUniqueSet(category, difficulty, questionCount),
+        : generateUniqueSet(category, difficulty, questionCount, gradeLevel),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [category, difficulty, questionCount, customQuestions, runSeed]
+    [category, difficulty, gradeLevel, questionCount, customQuestions, runSeed]
   );
 
   const [currentIdx, setCurrentIdx] = useState(0);

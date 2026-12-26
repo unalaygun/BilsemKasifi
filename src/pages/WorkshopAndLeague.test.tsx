@@ -9,6 +9,7 @@ function makeProfile(): ExplorerProfile {
   return {
     id: 'p1',
     name: 'Mert',
+    gradeLevel: 2,
     createdAt: '2026-12-01T00:00:00.000Z',
     updatedAt: '2026-12-01T00:00:00.000Z',
     avatar: {
