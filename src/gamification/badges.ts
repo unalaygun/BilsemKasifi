@@ -96,6 +96,20 @@ export const BADGE_CATALOG: readonly BadgeDefinition[] = [
     icon: '🏆',
     check: (p) => p.examHistory.length >= 1,
   },
+  {
+    id: 'grad_grade_1',
+    title: '1. Sınıf Mezunu',
+    description: '1. sınıf uzay macerasını tamamlayıp 2. sınıfa geçtin.',
+    icon: '🎓',
+    check: () => false,
+  },
+  {
+    id: 'grad_grade_2',
+    title: '2. Sınıf Mezunu',
+    description: '2. sınıf uzay macerasını tamamlayıp 3. sınıfa geçtin.',
+    icon: '🎓',
+    check: () => false,
+  },
 ];
 
 export function evaluateNewBadges(profile: ExplorerProfile): string[] {

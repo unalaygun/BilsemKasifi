@@ -14,6 +14,7 @@ import { DuelPage } from './pages/DuelPage';
 import { Stage2HubPage } from './pages/Stage2HubPage';
 import { ChestOpenModal } from './components/modals/ChestOpenModal';
 import { applyDailyActivity } from './gamification/dailyTasks';
+import { graduateProfile } from './gamification/graduation';
 import { generateSmartTrainingSet } from './gamification/smartPractice';
 import { type Question } from './types/question';
 import { evaluateNewBadges } from './gamification/badges';
@@ -234,6 +235,11 @@ export function App() {
             onSelectProfile={handleSelectProfile}
             onCreateProfile={handleCreateProfile}
             onDeleteProfile={handleDeleteProfile}
+            onGraduateProfile={(profileId) => {
+              storageService.updateProfile(profileId, graduateProfile);
+              playSfx('badge', snapshot.preferences.sfxEnabled);
+              refreshSnapshot();
+            }}
             onCancel={activeProfile ? () => setIsPickingProfile(false) : undefined}
           />
         </div>

@@ -1,5 +1,5 @@
 import { type FormEvent, useState } from 'react';
-import { Rocket, UserPlus, Trash2, Check, Star, ArrowLeft } from 'lucide-react';
+import { Rocket, UserPlus, Trash2, Check, Star, ArrowLeft, GraduationCap } from 'lucide-react';
 import { type AvatarBaseId, type ExplorerProfile, type GradeLevel } from '../types/profile';
 import { CaptainPiko } from '../components/theme/CaptainPiko';
 import { AstronautAvatar, AVATAR_PALETTES } from '../components/avatar/AstronautAvatar';
@@ -22,6 +22,7 @@ interface ProfileSelectPageProps {
   onSelectProfile: (profileId: string) => void;
   onCreateProfile: (name: string, avatarBaseId: AvatarBaseId, gradeLevel?: GradeLevel) => void;
   onDeleteProfile: (profileId: string) => void;
+  onGraduateProfile?: (profileId: string) => void;
   onCancel?: () => void;
 }
 
@@ -31,6 +32,7 @@ export function ProfileSelectPage({
   onSelectProfile,
   onCreateProfile,
   onDeleteProfile,
+  onGraduateProfile,
   onCancel,
 }: ProfileSelectPageProps) {
   const [name, setName] = useState('');
@@ -38,6 +40,7 @@ export function ProfileSelectPage({
   const [selectedGrade, setSelectedGrade] = useState<GradeLevel>(2);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [confirmGradId, setConfirmGradId] = useState<string | null>(null);
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
@@ -160,6 +163,44 @@ export function ProfileSelectPage({
                       <Check className="w-5 h-5" />
                       {isActive ? 'Bu Kaşifle Devam Et' : 'Kaşifi Seç'}
                     </button>
+
+                    {onGraduateProfile && profile.gradeLevel < 3 && (
+                      confirmGradId === profile.id ? (
+                        <div className="rounded-xl bg-[#162044] border border-[#00B8D9] p-2.5 space-y-2 text-xs">
+                          <p className="font-bold text-[#C7D2FE]">
+                            Puanlar sıfırlanır, avatar/ekipmanlar korunur. {profile.gradeLevel + 1}. sınıfa geçilsin mi?
+                          </p>
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                onGraduateProfile(profile.id);
+                                setConfirmGradId(null);
+                              }}
+                              className="px-3 py-1.5 rounded-lg bg-[#10B981] text-[#0B1026] font-black cursor-pointer"
+                            >
+                              Evet, Mezun Ol
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => setConfirmGradId(null)}
+                              className="px-3 py-1.5 rounded-lg bg-[#0B1026] text-[#F4F7FF] font-bold cursor-pointer"
+                            >
+                              Vazgeç
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmGradId(profile.id)}
+                          className="min-h-[40px] w-full rounded-xl border border-[#283566] bg-[#162044]/80 hover:border-[#10B981] text-[#6EE7B7] font-extrabold text-xs inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <GraduationCap className="w-4 h-4" />
+                          {profile.gradeLevel + 1}. Sınıfa Mezun Ol
+                        </button>
+                      )
+                    )}
                   </div>
                 );
               })}
