@@ -129,3 +129,7 @@ BilsemKasifi/
 - [x] `ExplorerProfile` & `storageService` içine `gradeLevel` (`1 | 2 | 3`) eklenmesi ve `ProfileSelectPage`'de sınıf seçimi
 - [x] Soru motorunun `gradeLevel` parametresine göre 1., 2. ve 3. sınıf seviyelerini üretmesi
 - [x] Sınav Simülatörü, Sertifika, Veli Raporu ve HUD metinlerinin seçilen sınıfa göre dinamik güncellenmesi
+
+### ⏳ Faz 9: Sınıf Atlama / Mezuniyet Sistemi (Gelecek Geliştirme)
+- [ ] **Mezuniyet Akışı (1→2, 2→3. Sınıf):** Eski sınıfın yıldız/karne/sandık ilerlemesini sıfırlayıp *"1./2. Sınıf Mezunu"* hatıra rozeti verilmesi
+- [ ] **Ekipman Koruma:** Kazanılmış astronot avatarı, kask, giysi, uzay aracı ve yoldaşların yeni sınıfa aktarılması
