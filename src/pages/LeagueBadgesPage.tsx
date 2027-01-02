@@ -53,6 +53,30 @@ export function LeagueBadgesPage({ profile }: LeagueBadgesPageProps) {
           message="Kendi rekorunu geçerek yıldız tozu biriktir ve bir üst uzay ligine yüksel!"
         />
 
+        {/* Top 3 Podium */}
+        {entries.length >= 3 && (
+          <div className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1" aria-label="İlk 3 Podyumu">
+            {[entries[1], entries[0], entries[2]].map((podiumEntry, pIdx) => {
+              const medal = pIdx === 1 ? '🥇' : pIdx === 0 ? '🥈' : '🥉';
+              const heightClass = pIdx === 1 ? 'bg-[#FFB800]/20 border-[#FFB800]' : 'bg-[#0B1026]/85 border-[#283566]';
+              return (
+                <div
+                  key={podiumEntry.id}
+                  className={`rounded-2xl border-2 p-3 text-center space-y-1 ${heightClass}`}
+                >
+                  <div className="text-2xl">{medal}</div>
+                  <p className="text-xs sm:text-sm font-black text-[#F4F7FF] truncate">
+                    {podiumEntry.name}
+                  </p>
+                  <p className="text-xs font-extrabold text-[#FFB800] tabular-nums">
+                    {podiumEntry.stars} ⭐
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
         <div className="space-y-2.5" aria-label="Lig Sıralaması">
           {entries.map((entry) => (
             <div

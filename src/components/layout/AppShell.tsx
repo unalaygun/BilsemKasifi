@@ -110,7 +110,7 @@ export function AppShell({
                   aria-label={item.label}
                   className={`touch-target w-full rounded-2xl px-3 py-3 flex items-center justify-center lg:justify-start gap-3 font-extrabold text-sm lg:text-base transition cursor-pointer border-2 ${
                     isActive
-                      ? 'bg-[#00B8D9]/20 border-[#00B8D9] text-[#F4F7FF]'
+                      ? 'bg-[#00B8D9]/25 border-[#00B8D9] text-[#F4F7FF] shadow-[0_0_16px_rgba(0,184,217,0.3)]'
                       : 'bg-transparent border-transparent text-[#A5B4DF] hover:bg-[#1E2C5E] hover:text-[#F4F7FF]'
                   }`}
                 >
@@ -151,9 +151,20 @@ export function AppShell({
               >
                 <AstronautAvatar avatar={explorerAvatar} name={explorerName} size="sm" />
                 <div className="min-w-0">
-                  <p className="text-sm sm:text-base font-black text-[#F4F7FF] truncate">
-                    {explorerName}
-                  </p>
+                  <div className="flex items-center gap-2">
+                    <p className="text-sm sm:text-base font-black text-[#F4F7FF] truncate">
+                      {explorerName}
+                    </p>
+                    <span className="hidden sm:inline-block px-2 py-0.5 rounded-full text-[11px] font-black bg-[#FFB800]/20 text-[#FFB800] border border-[#FFB800]/40 tabular-nums">
+                      Sv.{Math.floor(stars / 100) + 1}
+                    </span>
+                  </div>
+                  <div className="hidden sm:block w-24 h-1.5 rounded-full bg-[#0B1026] overflow-hidden mt-1">
+                    <div
+                      className="h-full bg-gradient-to-r from-[#00B8D9] to-[#FFB800]"
+                      style={{ width: `${Math.max(8, stars % 100)}%` }}
+                    />
+                  </div>
                   <p className="text-xs font-bold text-[#67E8F9] truncate md:hidden">
                     {NAV_ITEMS.find((i) => i.id === activeTab)?.label}
                   </p>

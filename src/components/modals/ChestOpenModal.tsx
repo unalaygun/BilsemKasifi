@@ -17,7 +17,7 @@ export function ChestOpenModal({ reward, onClose }: ChestOpenModalProps) {
       className="fixed inset-0 z-50 bg-[#0B1026]/85 backdrop-blur-sm flex items-center justify-center p-4"
     >
       <div className="w-full max-w-md rounded-3xl bg-[#162044] border-2 border-[#FFB800] p-6 sm:p-8 text-center space-y-5 shadow-2xl">
-        <div className="w-20 h-20 mx-auto rounded-3xl bg-[#FFB800]/20 border-2 border-[#FFB800] flex items-center justify-center text-[#FFB800]">
+        <div className="w-20 h-20 mx-auto rounded-3xl bg-[#FFB800]/20 border-2 border-[#FFB800] flex items-center justify-center text-[#FFB800] shadow-[0_0_24px_rgba(255,184,0,0.4)] animate-bounce">
           <Gift className="w-10 h-10" />
         </div>
 
